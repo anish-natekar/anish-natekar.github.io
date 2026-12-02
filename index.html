@@ -352,6 +352,15 @@
   .hw-dots button { width:9px; height:9px; padding:0; border:0; border-radius:50%; background:var(--line); cursor:pointer; }
   .hw-dots button[aria-current="true"] { background:var(--accent); }
   @media (max-width:640px) { .hw-track > .card { flex-basis:100%; } }
+  .video-card .ch { display:block; }
+  .vid-track { gap:20px; }
+  .vid-track > .video-card { flex:0 0 calc((100% - 40px) / 3); min-width:0; scroll-snap-align:start; }
+  .short-track { gap:14px; }
+  .short-track > .video-card { flex:0 0 calc((100% - 56px) / 5); min-width:0; scroll-snap-align:start; }
+  @media (max-width:640px) {
+    .vid-track > .video-card { flex-basis:100%; }
+    .short-track > .video-card { flex-basis:calc((100% - 14px) / 2); }
+  }
   .links a { display:inline-flex; align-items:center; gap:8px; }
   .links .ico { width:16px; height:16px; fill:currentColor; flex:none; }
   ul.subroles { margin:6px 0 2px; padding-left:20px; list-style:disc; font-size:0.94em; }
@@ -603,7 +612,6 @@
       <a href="#projects">Projects</a>
       <a href="#hardware">Hardware</a>
       <a href="#videos">Videos</a>
-      <a href="#badapple">Bad Apple</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -798,7 +806,8 @@
   <section id="more">
     <h2 class="h">Achievements</h2>
     <ul class="plain">
-      <li><strong>JEE Advanced AIR 3858</strong>; JEE Mains 99.2 percentile. <span class="when">2020</span></li>
+      <li><strong>JEE Advanced 2020: All India Rank 3,858</strong> — 150,838 candidates sat both papers, after qualifying through JEE Main. <span class="when">2020</span></li>
+      <li><strong>JEE Main 2020: All India Rank 9,008</strong> (99.2 percentile) — about 1.02 million candidates took the exam. <span class="when">2020</span></li>
       <li><strong>1st Place</strong>, IIT Goa Coding Contest (Game of Codes); <strong>Runner-up (3rd Place)</strong>, IIT Goa IIC Virtual Lab Hackathon. <span class="when">2023, 2021</span><br><a class="proof" href="assets/certs/vlab-hackathon.jpg" target="_blank" rel="noopener">Hackathon certificate →</a></li>
     </ul>
   </section>
@@ -897,7 +906,7 @@
         </div>
         <div class="card-body">
         <h3>PicoW Copter</h3>
-        <div class="meta">Sub-50 g quadcopter · custom PCB · Wi-Fi control</div>
+        <div class="meta">Sub-100 g quadcopter · custom PCB · Wi-Fi control</div>
         <p>Compact PCB with hand-soldered surface-mount parts, flown from a phone app over Wi-Fi. Early flights oscillated and crashed, so I tuned PID gains on a soft mattress until it was stable. Open source and featured in Tom's Hardware.</p>
           <div class="card-links">
         <a class="out" href="https://github.com/anish-natekar/PicoW_Copter" target="_blank">GitHub →</a>
@@ -1169,162 +1178,171 @@
   <section id="videos">
     <h2 class="h">Videos</h2>
     <p class="section-lead">
-      From my college years building and flying drones and RC planes — build logs, flight tests, and
-      simulation work from my
-      <a href="https://www.youtube.com/@anishnatekar7283" target="_blank">YouTube channel</a> (203 subscribers).
+      Two YouTube channels: <a href="https://www.youtube.com/@anishnatekar7283" target="_blank">Anish Natekar</a> (203 subscribers)
+      has drone and RC plane builds, flight tests and simulation work from my college years. On
+      <a href="https://www.youtube.com/@BoredAnish" target="_blank">Bored Anish</a> I play the Bad Apple!! video on
+      unusual things, where every frame is made from something else. Some of those videos flash, so they carry warnings.
     </p>
+    <h3 class="sub">Anish Natekar</h3>
     <p class="stats"><strong>90K+ views</strong> across 27 videos and shorts <span class="when">as of 3 Dec 2026</span></p>
-    <div class="video-grid">
+    <div class="slider" role="region" aria-roledescription="carousel" aria-label="videos from Anish Natekar">
+      <div class="hw-track vid-track" tabindex="0">
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=tu2c7LCsRs8" target="_blank">
+        <a class="video-card" href="https://www.youtube.com/watch?v=tu2c7LCsRs8" target="_blank">
         <img src="https://img.youtube.com/vi/tu2c7LCsRs8/hqdefault.jpg" alt="PicoW Copter takes its first flight" loading="lazy">
         <div class="vt">PicoW Copter takes its first flight</div>
         <div class="views">13.0K+ views</div>
       </a>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=Lg3Js6S3xKE" target="_blank">
-        <img src="https://img.youtube.com/vi/Lg3Js6S3xKE/hqdefault.jpg" alt="Made an Android app to control PicoW Copter and receive FPV video" loading="lazy">
-        <div class="vt">Android app to control PicoW Copter + FPV video</div>
-        <div class="views">333 views</div>
-      </a>
-
-      <a class="video-card" href="https://www.youtube.com/watch?v=aeT8AKTrWI0" target="_blank">
-        <img src="https://img.youtube.com/vi/aeT8AKTrWI0/hqdefault.jpg" alt="DIY RC plane flight test journey compilation" loading="lazy">
-        <div class="vt">DIY RC plane flight-test journey compilation</div>
-        <div class="views">901 views</div>
-      </a>
-
-      <a class="video-card" href="https://www.youtube.com/watch?v=MVHYnvOxsqk" target="_blank">
-        <img src="https://img.youtube.com/vi/MVHYnvOxsqk/hqdefault.jpg" alt="GPS autonomous waypoint survey mission, Pixhawk and Raspberry Pi drone" loading="lazy">
-        <div class="vt">GPS autonomous waypoint survey — Pixhawk + Raspberry Pi drone</div>
-        <div class="views">85 views</div>
-      </a>
-
-      <a class="video-card" href="https://www.youtube.com/watch?v=MMIb9IrTuvA" target="_blank">
+        <a class="video-card" href="https://www.youtube.com/watch?v=MMIb9IrTuvA" target="_blank">
         <img src="https://img.youtube.com/vi/MMIb9IrTuvA/hqdefault.jpg" alt="DIY Arduino Uno Quadcopter with DIY NodeMCU wifi receiver and ESP32 FPV camera" loading="lazy">
         <div class="vt">DIY Arduino Uno quadcopter, NodeMCU receiver &amp; ESP32 FPV camera</div>
         <div class="views">1.6K+ views</div>
       </a>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=FqtTfzLlnOE" target="_blank">
+        <a class="video-card" href="https://www.youtube.com/watch?v=aeT8AKTrWI0" target="_blank">
+        <img src="https://img.youtube.com/vi/aeT8AKTrWI0/hqdefault.jpg" alt="DIY RC plane flight test journey compilation" loading="lazy">
+        <div class="vt">DIY RC plane flight-test journey compilation</div>
+        <div class="views">901 views</div>
+      </a>
+
+        <a class="video-card" href="https://www.youtube.com/watch?v=Lg3Js6S3xKE" target="_blank">
+        <img src="https://img.youtube.com/vi/Lg3Js6S3xKE/hqdefault.jpg" alt="Made an Android app to control PicoW Copter and receive FPV video" loading="lazy">
+        <div class="vt">Android app to control PicoW Copter + FPV video</div>
+        <div class="views">333 views</div>
+      </a>
+
+        <a class="video-card" href="https://www.youtube.com/watch?v=MVHYnvOxsqk" target="_blank">
+        <img src="https://img.youtube.com/vi/MVHYnvOxsqk/hqdefault.jpg" alt="GPS autonomous waypoint survey mission, Pixhawk and Raspberry Pi drone" loading="lazy">
+        <div class="vt">GPS autonomous waypoint survey — Pixhawk + Raspberry Pi drone</div>
+        <div class="views">85 views</div>
+      </a>
+
+        <a class="video-card" href="https://www.youtube.com/watch?v=FqtTfzLlnOE" target="_blank">
         <img src="https://img.youtube.com/vi/FqtTfzLlnOE/hqdefault.jpg" alt="SITL, Gazebo, ROS1, PX4 short version" loading="lazy">
         <div class="vt">SITL simulation — Gazebo, ROS1, PX4</div>
         <div class="views">33 views</div>
       </a>
 
+      </div>
+      <div class="hw-nav">
+        <button type="button" class="hw-btn hw-prev" aria-label="Previous videos from Anish Natekar">&#8249;</button>
+        <div class="hw-dots"></div>
+        <button type="button" class="hw-btn hw-next" aria-label="Next videos from Anish Natekar">&#8250;</button>
+      </div>
     </div>
-
-    <h3 class="sub">Shorts: RC plane and boomerang</h3>
-    <div class="shorts-grid">
-
-      <a class="video-card short" href="https://www.youtube.com/shorts/Zyn4P6rqPV8" target="_blank">
-        <img src="https://img.youtube.com/vi/Zyn4P6rqPV8/hqdefault.jpg" alt="RC plane elevator and rudder test" loading="lazy">
-        <div class="vt">RC plane elevator and rudder test</div>
-        <div class="views">21.4K+ views</div>
-      </a>
-
-      <a class="video-card short" href="https://www.youtube.com/shorts/yFH43yovQOE" target="_blank">
-        <img src="https://img.youtube.com/vi/yFH43yovQOE/hqdefault.jpg" alt="RC plane front landing gear test" loading="lazy">
-        <div class="vt">RC plane front landing gear test</div>
-        <div class="views">12.9K+ views</div>
-      </a>
-
-      <a class="video-card short" href="https://www.youtube.com/shorts/Mqz6N0ymMNo" target="_blank">
-        <img src="https://img.youtube.com/vi/Mqz6N0ymMNo/hqdefault.jpg" alt="DIY boomerang in slow motion" loading="lazy">
-        <div class="vt">DIY boomerang in slow motion</div>
-        <div class="views">11.0K+ views</div>
-      </a>
-
-      <a class="video-card short" href="https://www.youtube.com/shorts/0aXGMdtANHs" target="_blank">
-        <img src="https://img.youtube.com/vi/0aXGMdtANHs/hqdefault.jpg" alt="RC plane 2nd flight test (crash)" loading="lazy">
-        <div class="vt">RC plane 2nd flight test (crash)</div>
-        <div class="views">1.4K+ views</div>
-      </a>
-
-      <a class="video-card short" href="https://www.youtube.com/shorts/qQyw6k15t9E" target="_blank">
-        <img src="https://img.youtube.com/vi/qQyw6k15t9E/hqdefault.jpg" alt="RC plane first flight (crash)" loading="lazy">
-        <div class="vt">RC plane first flight (crash)</div>
-        <div class="views">605 views</div>
-      </a>
-
-    </div>
-  </section>
-
-  <section id="badapple">
-    <h2 class="h">Bad Apple!!</h2>
-    <p class="section-lead">
-      On my second channel, <a href="https://www.youtube.com/@BoredAnish" target="_blank">Bored Anish</a>,
-      I play the Bad Apple!! video on unusual things, where every frame is made from something else.
-      Some of these videos flash, so they carry warnings.
-    </p>
+    <h3 class="sub">Bored Anish</h3>
     <p class="stats"><strong>119K+ views</strong> across 5 Bad Apple!! videos, top one 57.8K+ <span class="when">as of 3 Dec 2026</span></p>
-    <div class="video-grid">
+    <div class="slider" role="region" aria-roledescription="carousel" aria-label="videos from Bored Anish">
+      <div class="hw-track vid-track" tabindex="0">
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=lFunXAuxTA4" target="_blank">
+        <a class="video-card" href="https://www.youtube.com/watch?v=lFunXAuxTA4" target="_blank">
         <img src="https://img.youtube.com/vi/lFunXAuxTA4/hqdefault.jpg" alt="Bad Apple!! with every frame made from real NASA star images" loading="lazy">
         <div class="vt">Bad Apple!! with every frame made from real stars in the sky (NASA, flashing)</div>
         <div class="views">57.8K+ views</div>
       </a>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=ZiEdJq16Mow" target="_blank">
+        <a class="video-card" href="https://www.youtube.com/watch?v=ZiEdJq16Mow" target="_blank">
         <img src="https://img.youtube.com/vi/ZiEdJq16Mow/hqdefault.jpg" alt="Bad Apple!! with each frame made by folding paper and one straight cut" loading="lazy">
         <div class="vt">Bad Apple!! with every frame made by folding paper and one straight cut</div>
         <div class="views">39.5K+ views</div>
       </a>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=Bg5mMMwJgvc" target="_blank">
+        <a class="video-card" href="https://www.youtube.com/watch?v=Bg5mMMwJgvc" target="_blank">
         <img src="https://img.youtube.com/vi/Bg5mMMwJgvc/hqdefault.jpg" alt="Bad Apple!! with pixel accelerations as neon RGB colors" loading="lazy">
         <div class="vt">Bad Apple!! with pixel accelerations as neon RGB colors</div>
         <div class="views">13.4K+ views</div>
       </a>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=HVuS2xdor3Y" target="_blank">
+        <a class="video-card" href="https://www.youtube.com/watch?v=HVuS2xdor3Y" target="_blank">
         <img src="https://img.youtube.com/vi/HVuS2xdor3Y/hqdefault.jpg" alt="Bad Apple!! as an optical illusion that still moves when paused" loading="lazy">
         <div class="vt">Bad Apple!! that still moves when you pause it (optical illusion, epilepsy warning)</div>
         <div class="views">5.3K+ views</div>
       </a>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=3QyV6kVgCI8" target="_blank">
+        <a class="video-card" href="https://www.youtube.com/watch?v=3QyV6kVgCI8" target="_blank">
         <img src="https://img.youtube.com/vi/3QyV6kVgCI8/hqdefault.jpg" alt="Bad Apple!! with every frame an actual face of a 67x67x67 Rubik's Cube" loading="lazy">
         <div class="vt">Bad Apple!! with every frame an actual face of a 67x67x67 Rubik's Cube</div>
         <div class="views">2.9K+ views</div>
       </a>
 
+      </div>
+      <div class="hw-nav">
+        <button type="button" class="hw-btn hw-prev" aria-label="Previous videos from Bored Anish">&#8249;</button>
+        <div class="hw-dots"></div>
+        <button type="button" class="hw-btn hw-next" aria-label="Next videos from Bored Anish">&#8250;</button>
+      </div>
     </div>
+    <h3 class="sub">Shorts</h3>
+    <div class="slider" role="region" aria-roledescription="carousel" aria-label="Shorts">
+      <div class="hw-track short-track" tabindex="0">
 
-    <h3 class="sub">More shorts from Bored Anish: cubes, colors and a tiny neural net</h3>
-    <div class="shorts-grid">
+        <a class="video-card short" href="https://www.youtube.com/shorts/Zyn4P6rqPV8" target="_blank">
+        <img src="https://img.youtube.com/vi/Zyn4P6rqPV8/hqdefault.jpg" alt="RC plane elevator and rudder test" loading="lazy">
+        <div class="vt">RC plane elevator and rudder test</div>
+        <div class="views">21.4K+ views<span class="ch">Anish Natekar</span></div>
+      </a>
 
-      <a class="video-card short" href="https://www.youtube.com/shorts/rB9ezBn_f-4" target="_blank">
+        <a class="video-card short" href="https://www.youtube.com/shorts/yFH43yovQOE" target="_blank">
+        <img src="https://img.youtube.com/vi/yFH43yovQOE/hqdefault.jpg" alt="RC plane front landing gear test" loading="lazy">
+        <div class="vt">RC plane front landing gear test</div>
+        <div class="views">12.9K+ views<span class="ch">Anish Natekar</span></div>
+      </a>
+
+        <a class="video-card short" href="https://www.youtube.com/shorts/Mqz6N0ymMNo" target="_blank">
+        <img src="https://img.youtube.com/vi/Mqz6N0ymMNo/hqdefault.jpg" alt="DIY boomerang in slow motion" loading="lazy">
+        <div class="vt">DIY boomerang in slow motion</div>
+        <div class="views">11.0K+ views<span class="ch">Anish Natekar</span></div>
+      </a>
+
+        <a class="video-card short" href="https://www.youtube.com/shorts/rB9ezBn_f-4" target="_blank">
         <img src="https://img.youtube.com/vi/rB9ezBn_f-4/hqdefault.jpg" alt="Speed cubing world record vs CFOP vs Kociemba (3×3×3)" loading="lazy">
         <div class="vt">Speed cubing world record vs CFOP vs Kociemba (3×3×3)</div>
-        <div class="views">1.6K+ views</div>
+        <div class="views">1.6K+ views<span class="ch">Bored Anish</span></div>
       </a>
 
-      <a class="video-card short" href="https://www.youtube.com/shorts/emuoIbxjkNc" target="_blank">
+        <a class="video-card short" href="https://www.youtube.com/shorts/emuoIbxjkNc" target="_blank">
         <img src="https://img.youtube.com/vi/emuoIbxjkNc/hqdefault.jpg" alt="Watch a tiny neural net learn to name 34 colors" loading="lazy">
         <div class="vt">Watch a tiny neural net learn to name 34 colors</div>
-        <div class="views">1.6K+ views</div>
+        <div class="views">1.6K+ views<span class="ch">Bored Anish</span></div>
       </a>
 
-      <a class="video-card short" href="https://www.youtube.com/shorts/a_UEPdeUtPU" target="_blank">
+        <a class="video-card short" href="https://www.youtube.com/shorts/a_UEPdeUtPU" target="_blank">
         <img src="https://img.youtube.com/vi/a_UEPdeUtPU/hqdefault.jpg" alt="Unfolding a Rubik's Cube" loading="lazy">
         <div class="vt">Unfolding a Rubik's Cube</div>
-        <div class="views">1.5K+ views</div>
+        <div class="views">1.5K+ views<span class="ch">Bored Anish</span></div>
       </a>
 
-      <a class="video-card short" href="https://www.youtube.com/shorts/va_TLJzuI0g" target="_blank">
+        <a class="video-card short" href="https://www.youtube.com/shorts/0aXGMdtANHs" target="_blank">
+        <img src="https://img.youtube.com/vi/0aXGMdtANHs/hqdefault.jpg" alt="RC plane 2nd flight test (crash)" loading="lazy">
+        <div class="vt">RC plane 2nd flight test (crash)</div>
+        <div class="views">1.4K+ views<span class="ch">Anish Natekar</span></div>
+      </a>
+
+        <a class="video-card short" href="https://www.youtube.com/shorts/va_TLJzuI0g" target="_blank">
         <img src="https://img.youtube.com/vi/va_TLJzuI0g/hqdefault.jpg" alt="Speed cubing world record vs Redux vs CayleyPy (4×4×4)" loading="lazy">
         <div class="vt">Speed cubing world record vs Redux vs CayleyPy (4×4×4)</div>
-        <div class="views">1.3K+ views</div>
+        <div class="views">1.3K+ views<span class="ch">Bored Anish</span></div>
       </a>
 
-      <a class="video-card short" href="https://www.youtube.com/shorts/KqPoOO2bKmc" target="_blank">
+        <a class="video-card short" href="https://www.youtube.com/shorts/KqPoOO2bKmc" target="_blank">
         <img src="https://img.youtube.com/vi/KqPoOO2bKmc/hqdefault.jpg" alt="Is the stereographic color wheel better?" loading="lazy">
         <div class="vt">Is the stereographic color wheel better?</div>
-        <div class="views">1.3K+ views</div>
+        <div class="views">1.3K+ views<span class="ch">Bored Anish</span></div>
       </a>
 
+        <a class="video-card short" href="https://www.youtube.com/shorts/qQyw6k15t9E" target="_blank">
+        <img src="https://img.youtube.com/vi/qQyw6k15t9E/hqdefault.jpg" alt="RC plane first flight (crash)" loading="lazy">
+        <div class="vt">RC plane first flight (crash)</div>
+        <div class="views">605 views<span class="ch">Anish Natekar</span></div>
+      </a>
+
+      </div>
+      <div class="hw-nav">
+        <button type="button" class="hw-btn hw-prev" aria-label="Previous shorts">&#8249;</button>
+        <div class="hw-dots"></div>
+        <button type="button" class="hw-btn hw-next" aria-label="Next shorts">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -1354,10 +1372,10 @@ document.querySelectorAll('.carousel').forEach(function (c) {
   c.querySelector('.next').addEventListener('click', function () { go(1); });
   t.addEventListener('scroll', function () { count.textContent = (at() + 1) + ' / ' + n; }, { passive: true });
 });
-(function () {
-  var t = document.querySelector('.hw-track'); if (!t) return;
-  var cards = t.querySelectorAll(':scope > .card'), dots = document.querySelector('.hw-dots'),
-      prev = document.querySelector('.hw-prev'), next = document.querySelector('.hw-next'), page = 0;
+document.querySelectorAll('.hw-track').forEach(function (t) {
+  var root = t.parentNode;
+  var cards = t.querySelectorAll(':scope > *'), dots = root.querySelector('.hw-dots'),
+      prev = root.querySelector('.hw-prev'), next = root.querySelector('.hw-next'), page = 0;
   function per() { return Math.max(1, Math.round(t.clientWidth / cards[0].offsetWidth)); }
   function pages() { return Math.ceil(cards.length / per()); }
   function left(i) { return Math.min(cards[i * per()].offsetLeft - cards[0].offsetLeft, t.scrollWidth - t.clientWidth); }
@@ -1372,7 +1390,7 @@ document.querySelectorAll('.carousel').forEach(function (c) {
   function build() {
     dots.innerHTML = '';
     for (var i = 0; i < pages(); i++) (function (i) {
-      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show project page ' + (i + 1));
+      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show page ' + (i + 1));
       d.addEventListener('click', function () { go(i); }); dots.appendChild(d);
     })(i);
     mark();
@@ -1382,7 +1400,7 @@ document.querySelectorAll('.carousel').forEach(function (c) {
   t.addEventListener('scroll', mark, { passive: true });
   window.addEventListener('resize', build);
   build();
-})();
+});
 </script>
 <script>
   // Address stays hidden until the Email button is clicked, then shows below the button row.
