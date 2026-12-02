@@ -60,7 +60,7 @@
   }
 
   header.nav .brand {
-    font-weight: 600;
+    font-weight: 600; white-space: nowrap;
     text-decoration: none;
     letter-spacing: -0.01em;
   }
@@ -68,8 +68,8 @@
   header.nav nav a {
     text-decoration: none;
     color: var(--ink-soft);
-    font-size: 0.92rem;
-    margin-left: 22px;
+    font-size: 0.83rem;
+    margin-left: 11px; white-space: nowrap;
   }
 
   header.nav nav a:hover { color: var(--accent); }
@@ -321,6 +321,41 @@
   }
   .card a.out:hover { text-decoration: underline; }
 
+  .stats { margin:0 0 18px; }
+  .video-card .views { font-size:0.82rem; color:var(--ink-soft); padding:2px 0 0; }
+  .sub { margin:28px 0 14px; font-size:1rem; }
+  .shorts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:18px 14px; }
+  .video-card.short img { aspect-ratio:9/16; }
+  .proof { display:inline-block; margin-top:6px; font-size:0.88rem; color:var(--accent); }
+  .pub .authors { font-size:0.9rem; margin-top:3px; }
+  .card-img { width:100%; height:auto; display:block; border-radius:8px; border:1px solid var(--line); margin-bottom:12px; }
+  .hw-track .card-body { flex:1; display:flex; flex-direction:column; }
+  .hw-track .card-links { margin-top:auto; }
+  .carousel { position:relative; margin-bottom:12px; border-radius:8px; overflow:hidden; border:1px solid var(--line); aspect-ratio:3/2; flex:none; }
+  .car-track { display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .car-track::-webkit-scrollbar { display:none; }
+  .car-track a { flex:0 0 100%; scroll-snap-align:start; }
+  .car-track img { width:100%; height:100%; object-fit:cover; display:block; }
+  .car-btn { position:absolute; top:50%; transform:translateY(-50%); width:32px; height:32px; border:0; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; font-size:20px; line-height:1; cursor:pointer; }
+  .car-btn:hover { background:rgba(0,0,0,.8); }
+  .car-btn.prev { left:8px; }
+  .car-btn.next { right:8px; }
+  .car-count { position:absolute; right:8px; bottom:8px; padding:1px 8px; border-radius:10px; background:rgba(0,0,0,.55); color:#fff; font-size:0.75rem; }
+  .hw-track { display:flex; gap:28px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .hw-track::-webkit-scrollbar { display:none; }
+  .hw-track > .card { display:flex; flex-direction:column; min-width:0; flex:0 0 calc((100% - 28px) / 2); scroll-snap-align:start; }
+  .hw-nav { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:18px; }
+  .hw-btn { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--bg-alt); color:var(--ink); font-size:22px; line-height:1; cursor:pointer; }
+  .hw-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .hw-btn:disabled { opacity:.35; cursor:default; }
+  .hw-dots { display:flex; gap:8px; }
+  .hw-dots button { width:9px; height:9px; padding:0; border:0; border-radius:50%; background:var(--line); cursor:pointer; }
+  .hw-dots button[aria-current="true"] { background:var(--accent); }
+  @media (max-width:640px) { .hw-track > .card { flex-basis:100%; } }
+  .links a { display:inline-flex; align-items:center; gap:8px; }
+  .links .ico { width:16px; height:16px; fill:currentColor; flex:none; }
+  ul.subroles { margin:6px 0 2px; padding-left:20px; list-style:disc; font-size:0.94em; }
+  ul.subroles li { margin:4px 0; }
   .section-lead {
     color: var(--ink-soft);
     font-size: 0.94rem;
@@ -494,7 +529,7 @@
     justify-content: flex-start;
   }
 
-  @media (max-width: 780px) {
+  @media (max-width: 920px) {
     .skill-tree { overflow-x: visible; text-align: left; }
     .skill-tree, .skill-tree ul { display: block; }
     .skill-tree ul { padding-top: 0; }
@@ -511,6 +546,10 @@
     .skill-tree ul.categories > li { padding: 0 0 18px 16px; margin-left: 4px; }
     .skill-tree .categories > li > .tags { max-width: none; justify-content: flex-start; }
   }
+
+  .mail-line { margin:12px 0 0; font-size:0.95rem; color:var(--ink-soft); }
+  .mail-line a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--line); }
+  .mail-line a:hover { border-color:var(--accent); }
 
   ul.plain {
     list-style: none;
@@ -544,6 +583,10 @@
     header.nav nav a { margin-left: 14px; }
     .hero h1 { font-size: 2.1rem; }
   }
+  @media (max-width: 1000px) {
+    header.nav nav { display:flex; overflow-x:auto; min-width:0; margin-left:12px; scrollbar-width:none; }
+    header.nav nav::-webkit-scrollbar { display:none; }
+  }
 </style>
 </head>
 <body>
@@ -555,8 +598,12 @@
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#publications">Publications</a>
+      <a href="#more">Awards</a>
+      <a href="#volunteering">Volunteering</a>
       <a href="#projects">Projects</a>
+      <a href="#hardware">Hardware</a>
       <a href="#videos">Videos</a>
+      <a href="#badapple">Bad Apple</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -575,10 +622,10 @@
         Outside work I design and build drones and robotics from the PCB up.
       </p>
       <div class="links">
-        <a class="primary" href="assets/Anish_Natekar_Resume_latest.pdf" target="_blank">Resume</a>
-        <a href="https://www.linkedin.com/in/anish-natekar-2667b61b0/" target="_blank">LinkedIn</a>
-        <a href="https://github.com/anish-natekar" target="_blank">GitHub</a>
-        <a href="https://www.youtube.com/@anishnatekar7283" target="_blank">YouTube</a>
+        <a class="primary" href="https://www.linkedin.com/in/anish-natekar-2667b61b0/" target="_blank"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>LinkedIn</a>
+        <a class="mail" href="#contact" data-u="anishnatekar07" data-d="gmail.com"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2 2 0 0 0 0 4.5v.217l8 4.4 8-4.4V4.5a2 2 0 0 0-2-2H2zM16 6.428l-7.518 4.135a1 1 0 0 1-.964 0L0 6.428V11.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.428z"/></svg>Email</a>
+        <a href="https://github.com/anish-natekar" target="_blank"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <a href="https://www.youtube.com/@anishnatekar7283" target="_blank"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 2.5h10a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3zm3.5 3v5L11 8z"/></svg>YouTube</a>
       </div>
     </div>
     <img src="assets/anish_real.jpg" alt="Anish Natekar">
@@ -640,16 +687,34 @@
       <div class="t-item">
         <div class="entry-head">
           <span class="who">
+            <img class="org-icon" src="assets/logos/iitgoa.png" alt="IIT Goa logo">
+            <span class="title">Drone Systems Researcher <span class="org">— Center for Drone Applications, IIT Goa</span></span>
+          </span>
+          <span class="when">2023 – 2024</span>
+        </div>
+        <ul>
+          <li>Helped set up the lab, including equipment planning and procurement within budget.</li>
+          <li>Built about ten drones, including autonomous survey platforms with Pixhawk, GPS telemetry, cameras, Raspberry Pi and Jetson Nano.</li>
+          <li>Trained aerial computer vision models on the lab's NVIDIA DGX-1 GPU cluster.</li>
+          <li>Volunteered at the MeitY bootcamp "AI for Aerial Computer Vision in Drone Technology" (3–7 Jan 2024).</li>
+        </ul>
+        <a class="proof" href="assets/certs/drone-bootcamp.jpg" target="_blank" rel="noopener">Bootcamp volunteering certificate →</a>
+      </div>
+
+      <div class="t-item">
+        <div class="entry-head">
+          <span class="who">
             <img class="org-icon" src="assets/logos/siemens.svg" alt="Siemens logo">
             <span class="title">R&amp;D Intern <span class="org">— Siemens EDA (Mentor Graphics)</span></span>
           </span>
-          <span class="when">Jul 2023 – Dec 2023</span>
+          <span class="when">4 Jul 2023 – 22 Dec 2023</span>
         </div>
         <ul>
           <li>Contributed to the compiler optimization stage (vopt) in the Questa HDL simulator.</li>
           <li>Enhanced X-value propagation logic and built regression tests in a large-scale C codebase.</li>
           <li>Worked in a Linux (CentOS) environment using Perforce Helix.</li>
         </ul>
+        <a class="proof" href="assets/certs/siemens-internship.jpg" target="_blank" rel="noopener">Internship letter →</a>
       </div>
 
       <div class="t-item">
@@ -668,14 +733,15 @@
       <div class="t-item">
         <div class="entry-head">
           <span class="who">
-            <span class="org-icon">NSM</span>
-            <span class="title">HPC Research Intern <span class="org">— NSM India (HiPC)</span></span>
+            <img class="org-icon" src="assets/logos/iitgoa.png" alt="IIT Goa logo">
+            <span class="title">HPC Research Intern <span class="org">— National Supercomputing Mission (NSM), IIT Goa</span></span>
           </span>
-          <span class="when">Jun 2022 – Aug 2022</span>
+          <span class="when">Jun 2022 – Jul 2022</span>
         </div>
         <ul>
-          <li>Completed a High-Performance Computing &amp; AI research internship at the NSM India Nodal Center for Training in HPC &amp; AI.</li>
+          <li>Completed a High-Performance Computing &amp; AI research internship at IIT Goa under the National Supercomputing Mission Nodal Center for Training in HPC &amp; AI, working on scalability and performance evaluation of the Sitar modeling framework.</li>
         </ul>
+        <a class="proof" href="assets/certs/nsm-internship.jpg" target="_blank" rel="noopener">Internship certificate →</a>
       </div>
 
       <div class="t-item">
@@ -699,29 +765,70 @@
 
     <div class="pub">
       <a class="t linked" href="https://openreview.net/forum?id=GeaPE7iw1V" target="_blank">MemGrad: A Memory-Guided Optimization of Agentic Software Development via Abstracted Textual Gradients</a>
-      <div class="meta">MemAgents Workshop, ICLR 2026 — First Author</div>
+      <div class="authors"><strong>Anish Natekar</strong>, Ashutosh Ranjan, Vivek Srivastava, Shirish Karande</div>
+      <div class="meta">MemAgents Workshop, ICLR 2026</div>
       <p class="desc">ICLR's workshop on memory for LLM-based agentic systems. Proposes a retrospective–prospective memory architecture that turns multi-trajectory agent feedback into textual gradients, improving multi-agent software-development performance without fine-tuning.</p>
     </div>
     <div class="pub">
-      <a class="t linked" href="https://openreview.net/forum?id=LpRseY4J0J" target="_blank">Democratic ICAI: Debating Our Way to Steering Principles from Preferences</a>
-      <div class="meta">HCAIR Workshop, ICLR 2026 — Second Author</div>
-      <p class="desc">ICLR's workshop on Human Cognition to AI Reasoning. Extends Inverse Constitutional AI with structured multi-persona debate to extract richer, more interpretable alignment principles from human preference data.</p>
+      <a class="t linked" href="https://arxiv.org/abs/2606.28294" target="_blank">Democratic ICAI: Debating Our Way to Steering Principles from Preferences</a>
+      <div class="authors">Kevin Kingslin, <strong>Anish Natekar</strong>, Ashutosh Ranjan, Vivek Srivastava, Savita Bhat, Shirish Karande</div>
+      <div class="meta">Findings of EMNLP 2026</div>
+      <p class="desc">Extends Inverse Constitutional AI with structured multi-persona debate to extract richer, more interpretable alignment principles from human preference data.</p>
     </div>
     <div class="pub">
       <a class="t linked" href="https://dblp.org/rec/conf/cvip/NatekarGVPG24" target="_blank">HyP-ECA: Attention for Aerial Tree Crown Delineation and Species Classification</a>
-      <div class="meta">CVIP 2024 (9th Intl. Conference on Computer Vision & Image Processing) — First Author</div>
+      <div class="authors"><strong>Anish Natekar</strong>, Vipin Gautam, Prahalad Vijaykumar, Shitala Prasad, Clint P. George</div>
+      <div class="meta">CVIP 2024 (9th Intl. Conference on Computer Vision & Image Processing)</div>
       <p class="desc">Springer CCIS proceedings. Introduces a hybrid pooling efficient-channel-attention block on YOLOv8 for small-object detection, plus the MTAD dataset, validated on real UAV flights and SITL simulation.</p>
     </div>
     <div class="pub">
       <div class="t">UAV Based Aerial Object Imagery for Animal Ecology</div>
-      <div class="meta">IEEE ETAAV 2025 (Intl. Conference on Emerging Technology in Autonomous Aerial Vehicles) — Second Author</div>
+      <div class="authors">Prahalad Vijaykumar, <strong>Anish Natekar</strong>, Vipin Gautam, Shitala Prasad, Sharad Sinha, Clint P. George</div>
+      <div class="meta">IEEE ETAAV 2025 (Intl. Conference on Emerging Technology in Autonomous Aerial Vehicles)</div>
       <p class="desc">IEEE-sponsored conference under India's MeitY SwaYaan UAS program, IISc Bangalore. Contributes WildYOLO, a YOLO + efficient-channel-attention model for wildlife detection, evaluated on WAID (mAP@50: 94.2%) and deployed on a Pixhawk-integrated UAV.</p>
     </div>
     <div class="pub">
-      <a class="t linked" href="https://ieeexplore.ieee.org/document/10838747/" target="_blank">Sitar V2: Parallel Simulation of Networked Synchronous Discrete-Event Systems</a>
-      <div class="meta">Winter Simulation Conference (WSC) 2024 — Co-Author</div>
+      <a class="t linked" href="https://ieeexplore.ieee.org/document/10838747/" target="_blank">Efficient Parallel Simulation of Networked Synchronous Discrete-Event Systems</a>
+      <div class="authors">Neha Karanjkar, Madhav Desai, Akhil Kushe, <strong>Anish Natekar</strong></div>
+      <div class="meta">Winter Simulation Conference (WSC) 2024</div>
       <p class="desc">The flagship INFORMS/IEEE simulation conference. Modernizes the Sitar parallel discrete-event simulation framework and benchmarks it against SystemC and SimPy.</p>
     </div>
+  </section>
+
+  <section id="more">
+    <h2 class="h">Achievements</h2>
+    <ul class="plain">
+      <li><strong>JEE Advanced AIR 3858</strong>; JEE Mains 99.2 percentile. <span class="when">2020</span></li>
+      <li><strong>1st Place</strong>, IIT Goa Coding Contest (Game of Codes); <strong>Runner-up (3rd Place)</strong>, IIT Goa IIC Virtual Lab Hackathon. <span class="when">2023, 2021</span><br><a class="proof" href="assets/certs/vlab-hackathon.jpg" target="_blank" rel="noopener">Hackathon certificate →</a></li>
+    </ul>
+  </section>
+
+  <section id="volunteering">
+    <h2 class="h">Volunteering &amp; Positions</h2>
+    <ul class="plain">
+      <li><strong>Volunteer, AI for Aerial Computer Vision in Drone Technology bootcamp</strong> — MeitY bootcamp on drone technology. <span class="when">Jan 2024</span><br><a class="proof" href="assets/certs/drone-bootcamp.jpg" target="_blank" rel="noopener">Certificate →</a></li>
+      <li><strong>Club Head &amp; Quadcopter Project Lead, Electronics &amp; Robotics Club, IIT Goa</strong> — built line-follower robots, RC planes, and sub-100g swarm drones. <span class="when">2022 – 2023</span><br><a class="proof" href="assets/certs/robotics-club-head.jpg" target="_blank" rel="noopener">Certificate →</a>
+        <ul class="subroles">
+          <li><strong>Judge &amp; Team Member, “Maze Amaze”</strong> — set up the arena base for IIT Goa’s first intercollege line maze solver competition at the Cepheus tech fest, and judged every team’s robot. <span class="when">Nov 2022 – Feb 2023</span></li>
+          <li><strong>Judge &amp; Team Member, “Arduino’s Trial”</strong> — helped build and debug the competition robot and judged the interschool Arduino competition at Cepheus. <span class="when">Feb 2023</span></li>
+        </ul>
+      </li>
+      <li><strong>Teaching Assistant, Discrete Event Simulation industrial training</strong> — wrote and checked assignments for company employees in a two-week SimPy course taught by Prof. Neha Karanjkar. <span class="when">Sep 2022</span></li>
+      <li><strong>Volunteer, ACM Goa Chapter</strong> — edited and published faculty and guest speaker talks on the chapter’s YouTube channel. <span class="when">From Feb 2022</span></li>
+      <li><strong>Core Member, Google Developer Student Club IIT Goa</strong> <span class="when">Sep 2021 – Sep 2022</span>
+        <ul class="subroles">
+          <li><strong>Head, Flutter Festival</strong> — workshop sessions on Dart, Flutter UI, basic apps and Firebase, with 50 to 100 live participants. <span class="when">Feb – Mar 2022</span></li>
+          <li><strong>HackTheGames Co-Head, Cepheus</strong> — co-ran a workshop on automating video games with OpenCV template matching, attended live by 200+ people. <span class="when">Dec 2021 – Feb 2022</span></li>
+        </ul>
+      </li>
+      <li><strong>Core Member, InfoSec IIT Goa</strong> <span class="when">Jul 2021 – Aug 2022</span>
+        <ul class="subroles">
+          <li><strong>Reverse Engineering Head, Squid CTF</strong> — set the reverse engineering problems for the capture the flag contest at Cepheus 2022. <span class="when">Dec 2021 – Feb 2022</span></li>
+        </ul>
+      </li>
+      <li><strong>Translator &amp; Content Team Member, Gurukul Varta</strong> — translated articles into Konkani and Hindi for IIT Goa's semi-annual magazine. <span class="when">2021 – 2022</span><br><a class="proof" href="assets/certs/gurukul-varta.jpg" target="_blank" rel="noopener">Certificate →</a></li>
+      <li><strong>Student Representative</strong> — represented the Batch of 2020 to the IIT Goa Undergraduate Committee. <span class="when">2020 – 2024</span></li>
+    </ul>
   </section>
 
   <section id="projects">
@@ -763,45 +870,206 @@
     </div>
   </section>
 
-  <section id="videos">
-    <h2 class="h">Videos</h2>
+  <section id="hardware">
+    <h2 class="h">Hardware builds</h2>
     <p class="section-lead">
-      From my college years building and flying drones and RC planes — build logs, flight tests, and
-      simulation work from my
-      <a href="https://www.youtube.com/@anishnatekar7283" target="_blank">YouTube channel</a> (197 subscribers).
+      Things I designed, soldered, 3D printed and flew or drove myself. Most of what I know here came from
+      YouTube and online forums, and I shared videos of my own builds back on my
+      <a href="https://www.youtube.com/@anishnatekar7283" target="_blank">YouTube channel</a>.
+      More code and documentation is on my <a href="https://github.com/anish-natekar" target="_blank">GitHub</a>.
     </p>
-    <div class="video-grid">
+    <div class="projects" role="region" aria-roledescription="carousel" aria-label="Hardware projects">
+    <div class="hw-track" tabindex="0">
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=tu2c7LCsRs8" target="_blank">
-        <img src="https://img.youtube.com/vi/tu2c7LCsRs8/hqdefault.jpg" alt="First FPV flight test of PicoW Copter" loading="lazy">
-        <div class="vt">First FPV flight test of PicoW Copter</div>
-      </a>
+      <div class="card">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/picow/1.jpg" target="_blank"><img src="assets/hw/picow/1.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 1 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/picow/2.jpg" target="_blank"><img src="assets/hw/picow/2.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 2 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/picow/3.jpg" target="_blank"><img src="assets/hw/picow/3.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 3 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/picow/4.jpg" target="_blank"><img src="assets/hw/picow/4.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 4 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/picow/5.jpg" target="_blank"><img src="assets/hw/picow/5.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 5 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/picow/6.jpg" target="_blank"><img src="assets/hw/picow/6.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 6 of 6" width="1200" height="800" loading="lazy"></a>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+          <span class="car-count" aria-live="polite">1 / 6</span>
+        </div>
+        <div class="card-body">
+        <h3>PicoW Copter</h3>
+        <div class="meta">Sub-50 g quadcopter · custom PCB · Wi-Fi control</div>
+        <p>Compact PCB with hand-soldered surface-mount parts, flown from a phone app over Wi-Fi. Early flights oscillated and crashed, so I tuned PID gains on a soft mattress until it was stable. Open source and featured in Tom's Hardware.</p>
+          <div class="card-links">
+        <a class="out" href="https://github.com/anish-natekar/PicoW_Copter" target="_blank">GitHub →</a>
+        &nbsp;·&nbsp;
+        <a class="out" href="https://picow-copter-docs.readthedocs.io/en/latest/" target="_blank">Docs →</a>
+          </div>
+        </div>
+      </div>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=Lg3Js6S3xKE" target="_blank">
-        <img src="https://img.youtube.com/vi/Lg3Js6S3xKE/hqdefault.jpg" alt="Made an Android app to control PicoW Copter and receive FPV video" loading="lazy">
-        <div class="vt">Android app to control PicoW Copter + FPV video</div>
-      </a>
+      <div class="card">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/rc-plane/1.jpg" target="_blank"><img src="assets/hw/rc-plane/1.jpg" alt="Scratch-built RC plane from four angles, photo 1 of 4" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/rc-plane/2.jpg" target="_blank"><img src="assets/hw/rc-plane/2.jpg" alt="Scratch-built RC plane from four angles, photo 2 of 4" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/rc-plane/3.jpg" target="_blank"><img src="assets/hw/rc-plane/3.jpg" alt="Scratch-built RC plane from four angles, photo 3 of 4" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/rc-plane/4.jpg" target="_blank"><img src="assets/hw/rc-plane/4.jpg" alt="Scratch-built RC plane from four angles, photo 4 of 4" width="1200" height="800" loading="lazy"></a>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+          <span class="car-count" aria-live="polite">1 / 4</span>
+        </div>
+        <div class="card-body">
+        <h3>Scratch-built RC plane</h3>
+        <div class="meta">Built on a low budget</div>
+        <p>A radio-controlled plane built from scratch, with the build and flight-test journey documented.</p>
+          <div class="card-links">
+        <a class="out" href="https://anish-natekar.github.io/RC_Plane_Scratch_Build_In_India/" target="_blank">Build log →</a>
+        &nbsp;·&nbsp;
+        <a class="out" href="https://www.youtube.com/watch?v=aeT8AKTrWI0" target="_blank">Flight tests →</a>
+          </div>
+        </div>
+      </div>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=aeT8AKTrWI0" target="_blank">
-        <img src="https://img.youtube.com/vi/aeT8AKTrWI0/hqdefault.jpg" alt="DIY RC plane flight test journey compilation" loading="lazy">
-        <div class="vt">DIY RC plane flight-test journey compilation</div>
-      </a>
+      <div class="card">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/arduino-quad/1.jpg" target="_blank"><img src="assets/hw/arduino-quad/1.jpg" alt="DIY Arduino quadcopter and its wiring, photo 1 of 5" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/arduino-quad/2.jpg" target="_blank"><img src="assets/hw/arduino-quad/2.jpg" alt="DIY Arduino quadcopter and its wiring, photo 2 of 5" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/arduino-quad/3.jpg" target="_blank"><img src="assets/hw/arduino-quad/3.jpg" alt="DIY Arduino quadcopter and its wiring, photo 3 of 5" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/arduino-quad/4.jpg" target="_blank"><img src="assets/hw/arduino-quad/4.jpg" alt="DIY Arduino quadcopter and its wiring, photo 4 of 5" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/arduino-quad/5.jpg" target="_blank"><img src="assets/hw/arduino-quad/5.jpg" alt="DIY Arduino quadcopter and its wiring, photo 5 of 5" width="1200" height="800" loading="lazy"></a>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+          <span class="car-count" aria-live="polite">1 / 5</span>
+        </div>
+        <div class="card-body">
+        <h3>DIY Arduino quadcopter</h3>
+        <div class="meta">Arduino Uno · NodeMCU receiver · ESP32 FPV camera</div>
+        <p>A quadcopter on an Arduino Uno flight controller, made Wi-Fi controllable from a phone with an ESP8266 receiver, plus an ESP32-CAM FPV camera that streams video over its own hotspot.</p>
+          <div class="card-links">
+        <a class="out" href="https://github.com/anish-natekar/ESP8266-4channel-PWM-receiver" target="_blank">Receiver on GitHub →</a>
+        &nbsp;·&nbsp;
+        <a class="out" href="https://www.youtube.com/watch?v=MMIb9IrTuvA" target="_blank">Video →</a>
+          </div>
+        </div>
+      </div>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=MVHYnvOxsqk" target="_blank">
-        <img src="https://img.youtube.com/vi/MVHYnvOxsqk/hqdefault.jpg" alt="GPS autonomous waypoint survey mission, Pixhawk and Raspberry Pi drone" loading="lazy">
-        <div class="vt">GPS autonomous waypoint survey — Pixhawk + Raspberry Pi drone</div>
-      </a>
+      <div class="card">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/drone-center/1.jpg" target="_blank"><img src="assets/hw/drone-center/1.jpg" alt="Quadcopters at the IIT Goa Center for Drone Applications, photo 1 of 3" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/drone-center/2.jpg" target="_blank"><img src="assets/hw/drone-center/2.jpg" alt="Quadcopters at the IIT Goa Center for Drone Applications, photo 2 of 3" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/drone-center/3.jpg" target="_blank"><img src="assets/hw/drone-center/3.jpg" alt="Quadcopters at the IIT Goa Center for Drone Applications, photo 3 of 3" width="1200" height="800" loading="lazy"></a>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+          <span class="car-count" aria-live="polite">1 / 3</span>
+        </div>
+        <div class="card-body">
+        <h3>Survey drones</h3>
+        <div class="meta">Pixhawk · Raspberry Pi · Jetson Nano · IIT Goa Center for Drone Applications</div>
+        <p>Built about ten drones for the lab, including autonomous survey platforms with onboard Raspberry Pi and Jetson Nano computers, flown on GPS waypoint missions.</p>
+          <div class="card-links">
+        <a class="out" href="https://www.youtube.com/watch?v=MVHYnvOxsqk" target="_blank">Waypoint mission video →</a>
+          </div>
+        </div>
+      </div>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=MMIb9IrTuvA" target="_blank">
-        <img src="https://img.youtube.com/vi/MMIb9IrTuvA/hqdefault.jpg" alt="DIY Arduino Uno Quadcopter with DIY NodeMCU wifi receiver and ESP32 FPV camera" loading="lazy">
-        <div class="vt">DIY Arduino Uno quadcopter, NodeMCU receiver &amp; ESP32 FPV camera</div>
-      </a>
+      <div class="card">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/sim-wheel/1.jpg" target="_blank"><img src="assets/hw/sim-wheel/1.jpg" alt="3D printed sim racing wheel and motor bench test, photo 1 of 4" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/sim-wheel/2.jpg" target="_blank"><img src="assets/hw/sim-wheel/2.jpg" alt="3D printed sim racing wheel and motor bench test, photo 2 of 4" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/sim-wheel/3.jpg" target="_blank"><img src="assets/hw/sim-wheel/3.jpg" alt="3D printed sim racing wheel and motor bench test, photo 3 of 4" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/sim-wheel/4.jpg" target="_blank"><img src="assets/hw/sim-wheel/4.jpg" alt="3D printed sim racing wheel and motor bench test, photo 4 of 4" width="1200" height="800" loading="lazy"></a>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+          <span class="car-count" aria-live="polite">1 / 4</span>
+        </div>
+        <div class="card-body">
+        <h3>Force-feedback sim racing wheel</h3>
+        <div class="meta">3D printed · FOC motor control · under $100</div>
+        <p>A 3D-printed sim racing wheel with force feedback, using field-oriented control to drive the motor.</p>
+        </div>
+      </div>
 
-      <a class="video-card" href="https://www.youtube.com/watch?v=FqtTfzLlnOE" target="_blank">
-        <img src="https://img.youtube.com/vi/FqtTfzLlnOE/hqdefault.jpg" alt="SITL, Gazebo, ROS1, PX4 short version" loading="lazy">
-        <div class="vt">SITL simulation — Gazebo, ROS1, PX4</div>
-      </a>
+      <div class="card">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/maglev/1.jpg" target="_blank"><img src="assets/hw/maglev/1.jpg" alt="Magnetic levitation, photo 1 of 5" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/maglev/2.jpg" target="_blank"><img src="assets/hw/maglev/2.jpg" alt="Magnetic levitation, photo 2 of 5" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/maglev/3.jpg" target="_blank"><img src="assets/hw/maglev/3.jpg" alt="Magnetic levitation, photo 3 of 5" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/maglev/4.jpg" target="_blank"><img src="assets/hw/maglev/4.jpg" alt="Magnetic levitation, photo 4 of 5" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/maglev/5.jpg" target="_blank"><img src="assets/hw/maglev/5.jpg" alt="Magnetic levitation, photo 5 of 5" width="1200" height="800" loading="lazy"></a>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+          <span class="car-count" aria-live="polite">1 / 5</span>
+        </div>
+        <div class="card-body">
+        <h3>Magnetic levitation</h3>
+        <div class="meta">Coils · sensing electronics · soldering</div>
+        <p>From loose kit parts to a soldered board that floats a small figurine.</p>
+        </div>
+      </div>
 
+      <div class="card">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/3d-prints/1.jpg" target="_blank"><img src="assets/hw/3d-prints/1.jpg" alt="3D prints, photo 1 of 3" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/3d-prints/2.jpg" target="_blank"><img src="assets/hw/3d-prints/2.jpg" alt="3D prints, photo 2 of 3" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/3d-prints/3.jpg" target="_blank"><img src="assets/hw/3d-prints/3.jpg" alt="3D prints, photo 3 of 3" width="1200" height="800" loading="lazy"></a>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+          <span class="car-count" aria-live="polite">1 / 3</span>
+        </div>
+        <div class="card-body">
+        <h3>3D prints</h3>
+        <div class="meta">Guitar picks · spinning top · ocarinas</div>
+        <p>Small things I printed: custom guitar picks, a heart-shaped spinning top and ocarinas.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/maze-solver/1.jpg" target="_blank"><img src="assets/hw/maze-solver/1.jpg" alt="Maze solver robot and maze, photo 1 of 2" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/maze-solver/2.jpg" target="_blank"><img src="assets/hw/maze-solver/2.jpg" alt="Maze solver robot and maze, photo 2 of 2" width="1200" height="800" loading="lazy"></a>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+          <span class="car-count" aria-live="polite">1 / 2</span>
+        </div>
+        <div class="card-body">
+        <h3>Maze solver robot</h3>
+        <div class="meta">Wheeled robot · walled maze</div>
+        <p>A wheeled robot for solving a maze, shown here with the maze.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/robots/1.jpg" target="_blank"><img src="assets/hw/robots/1.jpg" alt="Buzz wire game, photo 1 of 1" width="1200" height="800" loading="lazy"></a>
+          </div>
+        </div>
+        <div class="card-body">
+        <h3>Buzz wire game</h3>
+        <div class="meta">Electronics skill game</div>
+        <p>A buzz-wire skill game: guide the loop along the bent wire without touching it.</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="hw-nav">
+      <button type="button" class="hw-btn hw-prev" aria-label="Previous projects">&#8249;</button>
+      <div class="hw-dots"></div>
+      <button type="button" class="hw-btn hw-next" aria-label="Next projects">&#8250;</button>
+    </div>
     </div>
   </section>
 
@@ -898,24 +1166,174 @@
     </div>
   </section>
 
-  <section id="more">
-    <h2 class="h">Positions &amp; Achievements</h2>
-    <ul class="plain">
-      <li><strong>Head, E&amp;R Robotics Club, IIT Goa</strong> — built line-follower robots, RC planes, and sub-100g swarm drones. <span class="when">2022 – 2023</span></li>
-      <li><strong>Student Representative</strong> — represented the Batch of 2020 to the IIT Goa Undergraduate Committee. <span class="when">2020 – 2024</span></li>
-      <li><strong>JEE Advanced AIR 3858</strong>; JEE Mains 99.2 percentile. <span class="when">2020</span></li>
-      <li><strong>1st Place</strong>, IIT Goa Coding Contest (Game of Codes); <strong>3rd Place</strong>, IIT Goa IIC Virtual Lab Hackathon. <span class="when">2023, 2021</span></li>
-    </ul>
+  <section id="videos">
+    <h2 class="h">Videos</h2>
+    <p class="section-lead">
+      From my college years building and flying drones and RC planes — build logs, flight tests, and
+      simulation work from my
+      <a href="https://www.youtube.com/@anishnatekar7283" target="_blank">YouTube channel</a> (203 subscribers).
+    </p>
+    <p class="stats"><strong>90K+ views</strong> across 27 videos and shorts <span class="when">as of 3 Dec 2026</span></p>
+    <div class="video-grid">
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=tu2c7LCsRs8" target="_blank">
+        <img src="https://img.youtube.com/vi/tu2c7LCsRs8/hqdefault.jpg" alt="PicoW Copter takes its first flight" loading="lazy">
+        <div class="vt">PicoW Copter takes its first flight</div>
+        <div class="views">13.0K+ views</div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=Lg3Js6S3xKE" target="_blank">
+        <img src="https://img.youtube.com/vi/Lg3Js6S3xKE/hqdefault.jpg" alt="Made an Android app to control PicoW Copter and receive FPV video" loading="lazy">
+        <div class="vt">Android app to control PicoW Copter + FPV video</div>
+        <div class="views">333 views</div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=aeT8AKTrWI0" target="_blank">
+        <img src="https://img.youtube.com/vi/aeT8AKTrWI0/hqdefault.jpg" alt="DIY RC plane flight test journey compilation" loading="lazy">
+        <div class="vt">DIY RC plane flight-test journey compilation</div>
+        <div class="views">901 views</div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=MVHYnvOxsqk" target="_blank">
+        <img src="https://img.youtube.com/vi/MVHYnvOxsqk/hqdefault.jpg" alt="GPS autonomous waypoint survey mission, Pixhawk and Raspberry Pi drone" loading="lazy">
+        <div class="vt">GPS autonomous waypoint survey — Pixhawk + Raspberry Pi drone</div>
+        <div class="views">85 views</div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=MMIb9IrTuvA" target="_blank">
+        <img src="https://img.youtube.com/vi/MMIb9IrTuvA/hqdefault.jpg" alt="DIY Arduino Uno Quadcopter with DIY NodeMCU wifi receiver and ESP32 FPV camera" loading="lazy">
+        <div class="vt">DIY Arduino Uno quadcopter, NodeMCU receiver &amp; ESP32 FPV camera</div>
+        <div class="views">1.6K+ views</div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=FqtTfzLlnOE" target="_blank">
+        <img src="https://img.youtube.com/vi/FqtTfzLlnOE/hqdefault.jpg" alt="SITL, Gazebo, ROS1, PX4 short version" loading="lazy">
+        <div class="vt">SITL simulation — Gazebo, ROS1, PX4</div>
+        <div class="views">33 views</div>
+      </a>
+
+    </div>
+
+    <h3 class="sub">Shorts: RC plane and boomerang</h3>
+    <div class="shorts-grid">
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/Zyn4P6rqPV8" target="_blank">
+        <img src="https://img.youtube.com/vi/Zyn4P6rqPV8/hqdefault.jpg" alt="RC plane elevator and rudder test" loading="lazy">
+        <div class="vt">RC plane elevator and rudder test</div>
+        <div class="views">21.4K+ views</div>
+      </a>
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/yFH43yovQOE" target="_blank">
+        <img src="https://img.youtube.com/vi/yFH43yovQOE/hqdefault.jpg" alt="RC plane front landing gear test" loading="lazy">
+        <div class="vt">RC plane front landing gear test</div>
+        <div class="views">12.9K+ views</div>
+      </a>
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/Mqz6N0ymMNo" target="_blank">
+        <img src="https://img.youtube.com/vi/Mqz6N0ymMNo/hqdefault.jpg" alt="DIY boomerang in slow motion" loading="lazy">
+        <div class="vt">DIY boomerang in slow motion</div>
+        <div class="views">11.0K+ views</div>
+      </a>
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/0aXGMdtANHs" target="_blank">
+        <img src="https://img.youtube.com/vi/0aXGMdtANHs/hqdefault.jpg" alt="RC plane 2nd flight test (crash)" loading="lazy">
+        <div class="vt">RC plane 2nd flight test (crash)</div>
+        <div class="views">1.4K+ views</div>
+      </a>
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/qQyw6k15t9E" target="_blank">
+        <img src="https://img.youtube.com/vi/qQyw6k15t9E/hqdefault.jpg" alt="RC plane first flight (crash)" loading="lazy">
+        <div class="vt">RC plane first flight (crash)</div>
+        <div class="views">605 views</div>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="badapple">
+    <h2 class="h">Bad Apple!!</h2>
+    <p class="section-lead">
+      On my second channel, <a href="https://www.youtube.com/@BoredAnish" target="_blank">Bored Anish</a>,
+      I play the Bad Apple!! video on unusual things, where every frame is made from something else.
+      Some of these videos flash, so they carry warnings.
+    </p>
+    <p class="stats"><strong>119K+ views</strong> across 5 Bad Apple!! videos, top one 57.8K+ <span class="when">as of 3 Dec 2026</span></p>
+    <div class="video-grid">
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=lFunXAuxTA4" target="_blank">
+        <img src="https://img.youtube.com/vi/lFunXAuxTA4/hqdefault.jpg" alt="Bad Apple!! with every frame made from real NASA star images" loading="lazy">
+        <div class="vt">Bad Apple!! with every frame made from real stars in the sky (NASA, flashing)</div>
+        <div class="views">57.8K+ views</div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=ZiEdJq16Mow" target="_blank">
+        <img src="https://img.youtube.com/vi/ZiEdJq16Mow/hqdefault.jpg" alt="Bad Apple!! with each frame made by folding paper and one straight cut" loading="lazy">
+        <div class="vt">Bad Apple!! with every frame made by folding paper and one straight cut</div>
+        <div class="views">39.5K+ views</div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=Bg5mMMwJgvc" target="_blank">
+        <img src="https://img.youtube.com/vi/Bg5mMMwJgvc/hqdefault.jpg" alt="Bad Apple!! with pixel accelerations as neon RGB colors" loading="lazy">
+        <div class="vt">Bad Apple!! with pixel accelerations as neon RGB colors</div>
+        <div class="views">13.4K+ views</div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=HVuS2xdor3Y" target="_blank">
+        <img src="https://img.youtube.com/vi/HVuS2xdor3Y/hqdefault.jpg" alt="Bad Apple!! as an optical illusion that still moves when paused" loading="lazy">
+        <div class="vt">Bad Apple!! that still moves when you pause it (optical illusion, epilepsy warning)</div>
+        <div class="views">5.3K+ views</div>
+      </a>
+
+      <a class="video-card" href="https://www.youtube.com/watch?v=3QyV6kVgCI8" target="_blank">
+        <img src="https://img.youtube.com/vi/3QyV6kVgCI8/hqdefault.jpg" alt="Bad Apple!! with every frame an actual face of a 67x67x67 Rubik's Cube" loading="lazy">
+        <div class="vt">Bad Apple!! with every frame an actual face of a 67x67x67 Rubik's Cube</div>
+        <div class="views">2.9K+ views</div>
+      </a>
+
+    </div>
+
+    <h3 class="sub">More shorts from Bored Anish: cubes, colors and a tiny neural net</h3>
+    <div class="shorts-grid">
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/rB9ezBn_f-4" target="_blank">
+        <img src="https://img.youtube.com/vi/rB9ezBn_f-4/hqdefault.jpg" alt="Speed cubing world record vs CFOP vs Kociemba (3×3×3)" loading="lazy">
+        <div class="vt">Speed cubing world record vs CFOP vs Kociemba (3×3×3)</div>
+        <div class="views">1.6K+ views</div>
+      </a>
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/emuoIbxjkNc" target="_blank">
+        <img src="https://img.youtube.com/vi/emuoIbxjkNc/hqdefault.jpg" alt="Watch a tiny neural net learn to name 34 colors" loading="lazy">
+        <div class="vt">Watch a tiny neural net learn to name 34 colors</div>
+        <div class="views">1.6K+ views</div>
+      </a>
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/a_UEPdeUtPU" target="_blank">
+        <img src="https://img.youtube.com/vi/a_UEPdeUtPU/hqdefault.jpg" alt="Unfolding a Rubik's Cube" loading="lazy">
+        <div class="vt">Unfolding a Rubik's Cube</div>
+        <div class="views">1.5K+ views</div>
+      </a>
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/va_TLJzuI0g" target="_blank">
+        <img src="https://img.youtube.com/vi/va_TLJzuI0g/hqdefault.jpg" alt="Speed cubing world record vs Redux vs CayleyPy (4×4×4)" loading="lazy">
+        <div class="vt">Speed cubing world record vs Redux vs CayleyPy (4×4×4)</div>
+        <div class="views">1.3K+ views</div>
+      </a>
+
+      <a class="video-card short" href="https://www.youtube.com/shorts/KqPoOO2bKmc" target="_blank">
+        <img src="https://img.youtube.com/vi/KqPoOO2bKmc/hqdefault.jpg" alt="Is the stereographic color wheel better?" loading="lazy">
+        <div class="vt">Is the stereographic color wheel better?</div>
+        <div class="views">1.3K+ views</div>
+      </a>
+
+    </div>
   </section>
 
   <section id="contact" style="border-bottom:none;">
     <h2 class="h">Contact</h2>
-    <p style="color:var(--ink-soft); max-width:52ch;">Best way to reach me is email — happy to talk research, robotics builds, or freelance work.</p>
+    <p style="color:var(--ink-soft); max-width:52ch;">Reach me on LinkedIn or by email.</p>
     <div class="links">
-      <a class="primary" href="mailto:natekaranish@gmail.com">natekaranish@gmail.com</a>
-      <a href="mailto:anishsanishungry@gmail.com">anishsanishungry@gmail.com</a>
-      <a href="https://www.linkedin.com/in/anish-natekar-2667b61b0/" target="_blank">LinkedIn</a>
-      <a href="https://github.com/anish-natekar" target="_blank">GitHub</a>
+      <a class="primary" href="https://www.linkedin.com/in/anish-natekar-2667b61b0/" target="_blank"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>LinkedIn</a>
+      <a class="mail" href="#contact" data-u="anishnatekar07" data-d="gmail.com"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2 2 0 0 0 0 4.5v.217l8 4.4 8-4.4V4.5a2 2 0 0 0-2-2H2zM16 6.428l-7.518 4.135a1 1 0 0 1-.964 0L0 6.428V11.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.428z"/></svg>Email</a>
     </div>
   </section>
 
@@ -926,5 +1344,69 @@
   <span><a href="https://github.com/anish-natekar/anish-natekar.github.io" target="_blank">Source</a></span>
 </footer>
 
+<script>
+document.querySelectorAll('.carousel').forEach(function (c) {
+  var t = c.querySelector('.car-track'), n = t.children.length, count = c.querySelector('.car-count');
+  if (n < 2) return;
+  function at() { return Math.round(t.scrollLeft / t.clientWidth); }
+  function go(d) { t.scrollTo({ left: ((at() + d + n) % n) * t.clientWidth, behavior: 'smooth' }); }
+  c.querySelector('.prev').addEventListener('click', function () { go(-1); });
+  c.querySelector('.next').addEventListener('click', function () { go(1); });
+  t.addEventListener('scroll', function () { count.textContent = (at() + 1) + ' / ' + n; }, { passive: true });
+});
+(function () {
+  var t = document.querySelector('.hw-track'); if (!t) return;
+  var cards = t.querySelectorAll(':scope > .card'), dots = document.querySelector('.hw-dots'),
+      prev = document.querySelector('.hw-prev'), next = document.querySelector('.hw-next'), page = 0;
+  function per() { return Math.max(1, Math.round(t.clientWidth / cards[0].offsetWidth)); }
+  function pages() { return Math.ceil(cards.length / per()); }
+  function left(i) { return Math.min(cards[i * per()].offsetLeft - cards[0].offsetLeft, t.scrollWidth - t.clientWidth); }
+  function go(i) { t.scrollTo({ left: left(Math.max(0, Math.min(pages() - 1, i))), behavior: 'smooth' }); }
+  function mark() {
+    var best = 0;
+    for (var i = 1; i < pages(); i++) if (Math.abs(left(i) - t.scrollLeft) < Math.abs(left(best) - t.scrollLeft)) best = i;
+    page = best;
+    Array.prototype.forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === page); });
+    prev.disabled = page === 0; next.disabled = page === pages() - 1;
+  }
+  function build() {
+    dots.innerHTML = '';
+    for (var i = 0; i < pages(); i++) (function (i) {
+      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show project page ' + (i + 1));
+      d.addEventListener('click', function () { go(i); }); dots.appendChild(d);
+    })(i);
+    mark();
+  }
+  prev.addEventListener('click', function () { go(page - 1); });
+  next.addEventListener('click', function () { go(page + 1); });
+  t.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', build);
+  build();
+})();
+</script>
+<script>
+  // Address stays hidden until the Email button is clicked, then shows below the button row.
+  document.querySelectorAll('a.mail').forEach(function (btn) {
+    var line = document.createElement('p');
+    line.className = 'mail-line';
+    line.hidden = true;
+    line.setAttribute('aria-live', 'polite');
+    btn.parentNode.insertAdjacentElement('afterend', line);
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!line.firstChild) {
+        var addr = btn.dataset.u + String.fromCharCode(64) + btn.dataset.d;
+        var link = document.createElement('a');
+        link.href = 'mail' + 'to:' + addr;
+        link.textContent = addr;
+        line.append('Happy to talk research or robotics builds. Write to me at ', link);
+      }
+      line.hidden = !line.hidden;
+      btn.setAttribute('aria-expanded', String(!line.hidden));
+    });
+  });
+</script>
 </body>
 </html>
