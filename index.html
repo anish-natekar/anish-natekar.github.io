@@ -596,6 +596,22 @@
     header.nav nav { display:flex; overflow-x:auto; min-width:0; margin-left:12px; scrollbar-width:none; }
     header.nav nav::-webkit-scrollbar { display:none; }
   }
+  .shot-track { gap:18px; }
+  .shot-track > .shot { flex:0 0 calc((100% - 54px) / 4); min-width:0; margin:0; scroll-snap-align:start; }
+  .shot img { display:block; width:100%; height:auto; border-radius:18px; border:5px solid #1c1b19; background:#000; }
+  .shot figcaption { margin-top:8px; font-size:0.85rem; color:var(--ink-soft); text-align:center; }
+  @media (max-width: 640px) { .shot-track { gap:14px; } .shot-track > .shot { flex-basis:calc((100% - 14px) / 2); } }
+  .shot button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:18px; }
+  .shot button:focus-visible { outline:3px solid #b8492f; outline-offset:2px; }
+  .lb { border:0; padding:0; margin:0; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; background:rgba(15,15,13,0.94); color:#fff; }
+  .lb::backdrop { background:transparent; }
+  .lb[open] { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+  .lb-stage { flex:1; min-height:0; width:100%; overflow:auto; display:flex; padding:56px 12px 0; box-sizing:border-box; }
+  .lb-stage img { margin:auto; max-width:100%; max-height:100%; cursor:zoom-in; border-radius:14px; }
+  .lb.zoomed .lb-stage img { max-width:none; max-height:none; width:min(1080px,100%); cursor:zoom-out; }
+  .lb-bar { display:flex; align-items:center; gap:14px; padding:0 12px 16px; font-size:0.9rem; text-align:center; }
+  .lb button { font:inherit; font-size:1.4rem; line-height:1; width:44px; height:44px; flex:none; border-radius:50%; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.08); color:#fff; cursor:pointer; }
+  .lb-close { position:absolute; top:12px; right:14px; z-index:1; }
 </style>
 </head>
 <body>
@@ -852,6 +868,14 @@
       </div>
 
       <div class="card">
+        <h3>Keyboard Next-Word Prediction Model</h3>
+        <div class="meta">On-device AI · 5 MB transformer · INT8</div>
+        <p>A small transformer (2 layers, 96 dimensions, 10K-word vocabulary) for next-word prediction and prefix autocomplete on mobile keyboards, quantized and exported to TorchScript.</p>
+        <a class="out" href="autocomplete/">Try it in your browser →</a><br>
+        <a class="out" href="https://huggingface.co/anishsan/tiny-nextword-autocomplete" target="_blank" rel="noopener">Model on Hugging Face →</a>
+      </div>
+
+      <div class="card">
         <h3>PicoW Copter</h3>
         <div class="meta">66★ on GitHub · Featured in <a href="https://www.tomshardware.com/news/raspberry-pi-pico-w-copter" target="_blank" rel="noopener">Tom's Hardware</a></div>
         <p>Open-source, sub-100g WiFi-controlled quadcopter — full-stack build with custom PCB, firmware, and a Flutter control app, flown over UDP on a Raspberry Pi Pico W.</p>
@@ -876,6 +900,48 @@
         <a class="out" href="https://anish-natekar.github.io/RC_Plane_Scratch_Build_In_India/" target="_blank">Read the build log →</a>
       </div>
 
+    </div>
+    <h3 class="sub">Gallery Search screens</h3>
+    <div class="slider" role="region" aria-roledescription="carousel" aria-label="Gallery Search screens">
+      <div class="hw-track shot-track" tabindex="0">
+        <figure class="shot">
+          <img src="assets/gallerysearch/gs1.jpg" alt="Gallery Search app screen: One-time photo indexing" width="540" height="1200" loading="lazy">
+          <figcaption>One-time photo indexing</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/gallerysearch/gs2.jpg" alt="Gallery Search app screen: 15,000+ photos indexed" width="540" height="1200" loading="lazy">
+          <figcaption>15,000+ photos indexed</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/gallerysearch/gs3.jpg" alt="Gallery Search app screen: 12 interface languages" width="540" height="1200" loading="lazy">
+          <figcaption>12 interface languages</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/gallerysearch/gs4.jpg" alt="Gallery Search app screen: Text search: “dog at the park”" width="540" height="1200" loading="lazy">
+          <figcaption>Text search: “dog at the park”</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/gallerysearch/gs5.jpg" alt="Gallery Search app screen: Text search: “mountain view”" width="540" height="1200" loading="lazy">
+          <figcaption>Text search: “mountain view”</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/gallerysearch/gs6.jpg" alt="Gallery Search app screen: Image search to find a person" width="540" height="1200" loading="lazy">
+          <figcaption>Image search to find a person</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/gallerysearch/gs7.jpg" alt="Gallery Search app screen: Browse by similarity clusters" width="540" height="1200" loading="lazy">
+          <figcaption>Browse by similarity clusters</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/gallerysearch/gs8.jpg" alt="Gallery Search app screen: Your own collections and bin" width="540" height="1200" loading="lazy">
+          <figcaption>Your own collections and bin</figcaption>
+        </figure>
+      </div>
+      <div class="hw-nav">
+        <button type="button" class="hw-btn hw-prev" aria-label="Previous screens">&#8249;</button>
+        <div class="hw-dots"></div>
+        <button type="button" class="hw-btn hw-next" aria-label="Next screens">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -1425,6 +1491,47 @@ document.querySelectorAll('.hw-track').forEach(function (t) {
       btn.setAttribute('aria-expanded', String(!line.hidden));
     });
   });
+</script>
+<dialog class="lb" aria-label="Screenshot viewer">
+  <button type="button" class="lb-close" aria-label="Close">&#10005;</button>
+  <div class="lb-stage"><img alt=""></div>
+  <div class="lb-bar">
+    <button type="button" class="lb-prev" aria-label="Previous screenshot">&#8249;</button>
+    <span class="lb-cap" aria-live="polite"></span>
+    <button type="button" class="lb-next" aria-label="Next screenshot">&#8250;</button>
+  </div>
+</dialog>
+<script>
+(function () {
+  var lb = document.querySelector('.lb'), big = lb.querySelector('img'), cap = lb.querySelector('.lb-cap');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot img')), at = 0;
+  function show(i) {
+    at = (i + shots.length) % shots.length;
+    var s = shots[at];
+    lb.classList.remove('zoomed');
+    big.src = s.getAttribute('src').replace('gallerysearch/', 'gallerysearch/full/');
+    big.alt = s.alt;
+    cap.textContent = s.parentNode.parentNode.querySelector('figcaption').textContent + ' (' + (at + 1) + ' of ' + shots.length + ')';
+  }
+  shots.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Enlarge: ' + s.alt);
+    s.parentNode.insertBefore(b, s);
+    b.appendChild(s);
+    b.addEventListener('click', function () { show(i); lb.showModal(); document.documentElement.style.overflow = 'hidden'; });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+  lb.querySelector('.lb-prev').addEventListener('click', function () { show(at - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function () { show(at + 1); });
+  big.addEventListener('click', function () { lb.classList.toggle('zoomed'); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.className === 'lb-stage') lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+  lb.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny next-word model</title>
+<meta name="description" content="A 5 MB next-word prediction and autocomplete transformer that runs in your browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p><a href="../">← Back to portfolio</a></p>
+<h1>Tiny next-word model</h1>
+<p>A 5 MB transformer running in your browser, so your text is not sent anywhere. It learned from simple children's stories, so story-like sentences work best. <a href="https://huggingface.co/anishsan/tiny-nextword-autocomplete" target="_blank" rel="noopener">Model card</a></p>
+<p id="status" class="note" role="status">Loading the model (about 5 MB)…</p>
+
+<div id="app" hidden>
+<nav role="tablist" aria-label="Demo sections">
+  <button role="tab" id="tab-type" aria-controls="p-type" aria-selected="true">Type and predict</button>
+  <button role="tab" id="tab-surprise" aria-controls="p-surprise" aria-selected="false">How surprised is it?</button>
+  <button role="tab" id="tab-write" aria-controls="p-write" aria-selected="false">Auto-write</button>
+  <button role="tab" id="tab-about" aria-controls="p-about" aria-selected="false">About the model</button>
+</nav>
+
+<section role="tabpanel" id="p-type" aria-labelledby="tab-type">
+  <label for="typing">Type here</label>
+  <textarea id="typing" rows="3" placeholder="Once upon a time" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+  <div class="suggestions">
+    <button class="primary suggestion">—</button><button class="primary suggestion">—</button><button class="primary suggestion">—</button>
+  </div>
+  <button class="wide" id="clear-typing">✕ Clear text</button>
+  <div class="examples"><span class="note">Examples</span>
+    <button data-example="Once upon a ">Once upon a</button><button data-example="The little girl was very ">The little girl was very</button><button data-example="I am feeling h">I am feeling h</button><button data-example="Thank you so much for ">Thank you so much for</button>
+  </div>
+  <div class="block" id="chart"></div>
+  <div class="block" id="seen"></div>
+  <div class="block" id="stats"></div>
+  <p class="note" id="timing"></p>
+</section>
+
+<section role="tabpanel" id="p-surprise" aria-labelledby="tab-surprise" hidden>
+  <p>Each word is shaded by how highly the model ranked it <b>before</b> seeing it.</p>
+  <label for="sample">Text to analyse (first 200 tokens)</label>
+  <textarea id="sample" rows="4">Once upon a time there was a little girl named Lily. Yesterday she repaired a broken radio with her grandfather.</textarea>
+  <div class="actions"><button class="primary" id="analyse">Analyse</button><button id="clear-sample">✕ Clear text</button></div>
+  <div class="block" id="report"></div>
+</section>
+
+<section role="tabpanel" id="p-write" aria-labelledby="tab-write" hidden>
+  <p>Let the model continue a story, one word at a time.</p>
+  <label for="story">Story start</label>
+  <textarea id="story" rows="6">Once upon a time</textarea>
+  <div class="sliders">
+    <label>Tokens to add: <output id="length-out">40</output><input type="range" id="length" min="10" max="80" step="5" value="40"></label>
+    <label>Creativity: <output id="temperature-out">0.8</output> <span class="note">(0 = always the top word)</span><input type="range" id="temperature" min="0" max="1.5" step="0.1" value="0.8"></label>
+  </div>
+  <div class="actions"><button class="primary" id="write">Continue the story</button><button id="clear-story">✕ Clear text</button></div>
+</section>
+
+<section role="tabpanel" id="p-about" aria-labelledby="tab-about" hidden>
+  <div class="block" id="facts"></div>
+  <p>The model was saved as TorchScript with dynamic INT8 linear layers and trained on TinyStories. This page runs the same weights with a small JavaScript port of the model.</p>
+  <div class="block" id="size"></div>
+  <h2>How the vocabulary was built</h2>
+  <ol>
+    <li><b>Collect common words</b> from two public lists: the Oxford 5000 and a version of <a href="https://github.com/first20hours/google-10000-english" target="_blank" rel="noopener">google-10000-english</a> without swear words.</li>
+    <li><b>Filter</b> out typos and incorrect words. This leaves 10,172 words, though a few odd ones slipped through (try searching <code>zonezone</code>).</li>
+    <li><b>Add 13 punctuation marks</b>: <code>! " &amp; ( ) * , . / : ; ? -</code>. The apostrophe is not one of them, so <code>can't</code> stays a single word.</li>
+    <li><b>Add 3 special tokens</b>: <code>&lt;PAD&gt;</code> fills empty context, <code>&lt;SOS&gt;</code> marks the start of a text and <code>&lt;UNK&gt;</code> stands for any word outside the list.</li>
+    <li><b>Sort and number</b> them: special tokens are ids 0 to 2, punctuation 3 to 15, words 16 onwards. That makes 10,188 entries.</li>
+  </ol>
+  <p><b>What this means in practice</b></p>
+  <ul>
+    <li>The list was not built from the training stories, so a common story name such as <code>lily</code> is unknown to the model, while web words such as <code>antivirus</code> take up space.</li>
+    <li>Text is lowercased and split on spaces, so two-word entries such as <code>ice cream</code> are never recognised when you type them.</li>
+    <li>Size grows with the list: each entry costs 384 bytes of embedding plus about 96 bytes in the output layer.</li>
+  </ul>
+  <h2>Search the vocabulary</h2>
+  <p>Every word the model knows. The other 16 entries are punctuation and special tokens.</p>
+  <label for="query">Search words</label>
+  <input type="search" id="query" placeholder="Type letters, for example: dra" autocomplete="off" spellcheck="false">
+  <div class="match" role="radiogroup" aria-label="Match">
+    <label><input type="radio" name="mode" value="start" checked> Starts with</label>
+    <label><input type="radio" name="mode" value="any"> Contains</label>
+  </div>
+  <button class="wide" id="clear-query">✕ Clear text</button>
+  <div class="block" id="words"></div>
+</section>
+</div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
