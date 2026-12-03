@@ -601,6 +601,10 @@
   .shot img { display:block; width:100%; height:auto; border-radius:18px; border:5px solid #1c1b19; background:#000; }
   .shot figcaption { margin-top:8px; font-size:0.85rem; color:var(--ink-soft); text-align:center; }
   @media (max-width: 640px) { .shot-track { gap:14px; } .shot-track > .shot { flex-basis:calc((100% - 14px) / 2); } }
+  .wide-track > .shot { flex-basis:calc((100% - 18px) / 2); }
+  .shot.wide img { aspect-ratio:3/2; height:auto; object-fit:contain; border:1px solid var(--line); border-radius:8px; background:#dfe3ea; }
+  .shot.wide button { border-radius:8px; }
+  @media (max-width: 640px) { .wide-track > .shot { flex-basis:100%; } }
   .shot button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:18px; }
   .shot button:focus-visible { outline:3px solid #b8492f; outline-offset:2px; }
   .lb { border:0; padding:0; margin:0; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; background:rgba(15,15,13,0.94); color:#fff; }
@@ -861,6 +865,15 @@
     <div class="grid-2">
 
       <div class="card">
+        <h3>gguf-dictate</h3>
+        <div class="meta">Open source · Python · Qt · local speech-to-text</div>
+        <p>Fully local push-to-talk dictation that types into any window using speech-to-text GGUF models, with a meeting recorder and a screenshot annotation tool with voice notes. Tested on Linux.</p>
+        <a class="out" href="https://github.com/anish-natekar/gguf-dictate" target="_blank" rel="noopener">View on GitHub →</a>
+        &nbsp;·&nbsp;
+        <a class="out" href="#dictate-screens">Screenshots ↓</a>
+      </div>
+
+      <div class="card">
         <h3>Gallery Search</h3>
         <div class="meta">On-device AI · Flutter · iOS/Android</div>
         <p>Fully offline AI-powered photo gallery app — text, image, and face search with semantic and face-similarity clustering, backed by custom on-device embedding and vector indexing.</p>
@@ -900,6 +913,37 @@
         <a class="out" href="https://anish-natekar.github.io/RC_Plane_Scratch_Build_In_India/" target="_blank">Read the build log →</a>
       </div>
 
+    </div>
+    <h3 class="sub" id="dictate-screens">gguf-dictate screens</h3>
+    <p class="section-lead">Rendered from the app with demo data.</p>
+    <div class="slider" role="region" aria-roledescription="carousel" aria-label="gguf-dictate screens">
+      <div class="hw-track shot-track wide-track" tabindex="0">
+        <figure class="shot wide">
+          <img src="assets/dictate/dictation.png" alt="gguf-dictate screenshot: Hold, talk, release" width="1800" height="872" loading="lazy">
+          <figcaption>Hold, talk, release</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img src="assets/dictate/snip.png" alt="gguf-dictate screenshot: Snip, draw and add voice notes" width="2200" height="1280" loading="lazy">
+          <figcaption>Snip, draw and add voice notes</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img src="assets/dictate/meetings.png" alt="gguf-dictate screenshot: Meetings library" width="2080" height="1320" loading="lazy">
+          <figcaption>Meetings library</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img src="assets/dictate/meeting-pill.png" alt="gguf-dictate screenshot: Meeting recorder pill" width="1160" height="220" loading="lazy">
+          <figcaption>Meeting recorder pill</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img src="assets/dictate/settings.png" alt="gguf-dictate screenshot: Settings" width="1434" height="616" loading="lazy">
+          <figcaption>Settings</figcaption>
+        </figure>
+      </div>
+      <div class="hw-nav">
+        <button type="button" class="hw-btn hw-prev" aria-label="Previous screens">&#8249;</button>
+        <div class="hw-dots"></div>
+        <button type="button" class="hw-btn hw-next" aria-label="Next screens">&#8250;</button>
+      </div>
     </div>
     <h3 class="sub">Gallery Search screens</h3>
     <div class="slider" role="region" aria-roledescription="carousel" aria-label="Gallery Search screens">
@@ -1504,7 +1548,7 @@ document.querySelectorAll('.hw-track').forEach(function (t) {
 <script>
 (function () {
   var lb = document.querySelector('.lb'), big = lb.querySelector('img'), cap = lb.querySelector('.lb-cap');
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot img')), at = 0;
+  var all = Array.prototype.slice.call(document.querySelectorAll('.shot img')), shots = all, at = 0;
   function show(i) {
     at = (i + shots.length) % shots.length;
     var s = shots[at];
@@ -1513,13 +1557,14 @@ document.querySelectorAll('.hw-track').forEach(function (t) {
     big.alt = s.alt;
     cap.textContent = s.parentNode.parentNode.querySelector('figcaption').textContent + ' (' + (at + 1) + ' of ' + shots.length + ')';
   }
-  shots.forEach(function (s, i) {
+  all.forEach(function (s) {
+    var group = s.closest('.shot-track');
     var b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', 'Enlarge: ' + s.alt);
     s.parentNode.insertBefore(b, s);
     b.appendChild(s);
-    b.addEventListener('click', function () { show(i); lb.showModal(); document.documentElement.style.overflow = 'hidden'; });
+    b.addEventListener('click', function () { shots = all.filter(function (x) { return group.contains(x); }); show(shots.indexOf(s)); lb.showModal(); document.documentElement.style.overflow = 'hidden'; });
   });
   lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
   lb.querySelector('.lb-prev').addEventListener('click', function () { show(at - 1); });
