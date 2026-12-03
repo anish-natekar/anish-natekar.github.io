@@ -41,7 +41,7 @@ function start(model) {
   function refresh() {
     const text = box.value;
     const { results, ms } = model.suggest(text, 10);
-    buttons.forEach((b, i) => { b.textContent = results[i]?.[0] ?? "—"; b.disabled = !results[i]; });
+    buttons.forEach((b, i) => { b.textContent = results[i]?.[0] ?? "…"; b.disabled = !results[i]; });
     const [context, partial] = splitTyped(text);
     $("chart").innerHTML = view.probabilityChart(results, partial);
     $("seen").innerHTML = view.contextView(tokenize(context), model.ids);

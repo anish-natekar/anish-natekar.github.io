@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anish Natekar</title>
-<meta name="description" content="Anish Natekar — Research Engineer, Generative AI at TCS Research. Multi-agent LLM systems, agentic AI, robotics & drones.">
+<meta name="description" content="Anish Natekar: Research Engineer, Generative AI at TCS Research. Multi-agent LLM systems, agentic AI, robotics & drones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
@@ -329,8 +329,30 @@
   .proof { display:inline-block; margin-top:6px; font-size:0.88rem; color:var(--accent); }
   .pub .authors { font-size:0.9rem; margin-top:3px; }
   .card-img { width:100%; height:auto; display:block; border-radius:8px; border:1px solid var(--line); margin-bottom:12px; }
-  .hw-track .card-body { flex:1; display:flex; flex-direction:column; }
-  .hw-track .card-links { margin-top:auto; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+  .filters button { padding:6px 16px; border-radius:18px; border:1px solid var(--line); background:var(--bg-alt); color:var(--ink); font:inherit; font-size:0.88rem; cursor:pointer; }
+  .filters button:hover { border-color:var(--accent); }
+  .filters button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+  .ptags { display:flex; gap:6px; margin-bottom:8px; }
+  .ptag { padding:1px 9px; border-radius:10px; border:1px solid currentColor; font-size:0.72rem; font-weight:600; letter-spacing:.03em; text-transform:uppercase; }
+  .ptag-software { color:var(--accent); }
+  .ptag-hardware { color:var(--ink-soft); }
+  .grid-2 > .card { min-width:0; }
+  .more-builds { margin-top:28px; }
+  .more-builds[hidden] { display:none; }
+  .grid-2 > .card[hidden] { display:none; }
+  .nw-live { margin-bottom:16px; padding:16px; border-radius:8px; border:1px solid var(--line); background:var(--bg); }
+  .nw-live label { display:block; margin-bottom:8px; font-weight:600; font-size:0.9rem; }
+  .nw-live textarea { box-sizing:border-box; width:100%; padding:12px; border-radius:8px; border:1px solid var(--line); background:var(--bg-alt); color:var(--ink); font:inherit; font-size:1rem; resize:vertical; }
+  .nw-live textarea:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  .nw-words { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px; }
+  .nw-words button { padding:10px 6px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-weight:600; overflow:hidden; text-overflow:ellipsis; cursor:pointer; }
+  .nw-live button:disabled { opacity:.45; cursor:default; }
+  .nw-foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; font-size:0.8rem; color:var(--ink-soft); }
+  .nw-clear { padding:4px 12px; border-radius:14px; border:1px solid var(--line); background:var(--bg-alt); color:var(--ink); font:inherit; cursor:pointer; }
+  .media-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+  .card-video { display:block; width:100%; aspect-ratio:3/2; object-fit:contain; background:#000; border-radius:8px; margin-bottom:12px; }
+  @media (max-width:640px) { .media-row { grid-template-columns:minmax(0,1fr); gap:0; } }
   .carousel { position:relative; margin-bottom:12px; border-radius:8px; overflow:hidden; border:1px solid var(--line); aspect-ratio:3/2; flex:none; }
   .car-track { display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
   .car-track::-webkit-scrollbar { display:none; }
@@ -605,6 +627,9 @@
   .shot.wide img { aspect-ratio:3/2; height:auto; object-fit:contain; border:1px solid var(--line); border-radius:8px; background:#dfe3ea; }
   .shot.wide button { border-radius:8px; }
   @media (max-width: 640px) { .wide-track > .shot { flex-basis:100%; } }
+  .wide-card { grid-column:1 / -1; min-width:0; }
+  .wide-card .slider { margin-top:16px; }
+  .card .shot-note { margin:10px 0 0; font-size:0.85rem; }
   .shot button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:18px; }
   .shot button:focus-visible { outline:3px solid #b8492f; outline-offset:2px; }
   .lb { border:0; padding:0; margin:0; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; background:rgba(15,15,13,0.94); color:#fff; }
@@ -630,7 +655,6 @@
       <a href="#more">Awards</a>
       <a href="#volunteering">Volunteering</a>
       <a href="#projects">Projects</a>
-      <a href="#hardware">Hardware</a>
       <a href="#videos">Videos</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -642,9 +666,9 @@
   <section class="hero" id="top">
     <div>
       <h1>Anish Natekar</h1>
-      <p class="role">Backend + AI Engineer — GreenSage AI</p>
+      <p class="role">Backend + AI Engineer, GreenSage AI</p>
       <p class="lead">
-        I build the backend, app, and AI workflows behind GreenSage AI's Energy Audit product — cloud
+        I build the backend, app, and AI workflows behind GreenSage AI's Energy Audit product: cloud
         infrastructure, application logic, and LLM-based automation end to end. Previously I was a
         Research Engineer at TCS Research, building multi-agent LLM systems and hybrid RAG pipelines.
         Outside work I design and build drones and robotics from the PCB up.
@@ -663,7 +687,7 @@
     <h2 class="h">About</h2>
     <p>
       I'm a Backend + AI Engineer at GreenSage AI, building their Energy Audit AI product across the
-      stack — cloud backend, application layer, and LLM-based AI workflows. Before this I was a Research
+      stack: cloud backend, application layer, and LLM-based AI workflows. Before this I was a Research
       Engineer in the Generative AI group at TCS Research (TRDDC), Pune, where I architected multi-agent
       LLM systems for multimedia analysis and hybrid RAG pipelines combining vector search, MCP-based
       tool calling, and evaluation feedback loops. I did my B.Tech in Computer Science at IIT Goa, and
@@ -687,12 +711,12 @@
         <div class="entry-head">
           <span class="who">
             <img class="org-icon" src="assets/logos/greensage.png" alt="GreenSage AI logo">
-            <span class="title">Backend + AI Engineer <span class="org">— GreenSage AI</span></span>
+            <span class="title">Backend + AI Engineer <span class="org">· GreenSage AI</span></span>
           </span>
           <span class="when">May 2026 – Present</span>
         </div>
         <ul>
-          <li>Building GreenSage AI's Energy Audit AI product across the stack — cloud backend, application layer, and LLM-based AI workflows.</li>
+          <li>Building GreenSage AI's Energy Audit AI product across the stack: cloud backend, application layer, and LLM-based AI workflows.</li>
         </ul>
       </div>
 
@@ -700,7 +724,7 @@
         <div class="entry-head">
           <span class="who">
             <img class="org-icon" src="assets/logos/tcs.svg" alt="TCS logo">
-            <span class="title">Systems Engineer, Researcher <span class="org">— TCS Research (TRDDC), Pune</span></span>
+            <span class="title">Systems Engineer, Researcher <span class="org">· TCS Research (TRDDC), Pune</span></span>
           </span>
           <span class="when">Aug 2024 – May 2026</span>
         </div>
@@ -716,7 +740,7 @@
         <div class="entry-head">
           <span class="who">
             <img class="org-icon" src="assets/logos/iitgoa.png" alt="IIT Goa logo">
-            <span class="title">Drone Systems Researcher <span class="org">— Center for Drone Applications, IIT Goa</span></span>
+            <span class="title">Drone Systems Researcher <span class="org">· Center for Drone Applications, IIT Goa</span></span>
           </span>
           <span class="when">2023 – 2024</span>
         </div>
@@ -733,7 +757,7 @@
         <div class="entry-head">
           <span class="who">
             <img class="org-icon" src="assets/logos/siemens.svg" alt="Siemens logo">
-            <span class="title">R&amp;D Intern <span class="org">— Siemens EDA (Mentor Graphics)</span></span>
+            <span class="title">R&amp;D Intern <span class="org">· Siemens EDA (Mentor Graphics)</span></span>
           </span>
           <span class="when">4 Jul 2023 – 22 Dec 2023</span>
         </div>
@@ -749,12 +773,12 @@
         <div class="entry-head">
           <span class="who">
             <img class="org-icon" src="assets/logos/iitgoa.png" alt="IIT Goa logo">
-            <span class="title">Teaching Assistant, Discrete Event Simulation <span class="org">— IIT Goa</span></span>
+            <span class="title">Teaching Assistant, Discrete Event Simulation <span class="org">· IIT Goa</span></span>
           </span>
           <span class="when">Sep 2022</span>
         </div>
         <ul>
-          <li>TA'd a 2-week industrial training course on discrete-event simulation (SimPy) under Prof. Neha Karanjkar — wrote assignments, verified solutions, and graded submissions for enrolled company employees.</li>
+          <li>TA'd a 2-week industrial training course on discrete-event simulation (SimPy) under Prof. Neha Karanjkar. Wrote assignments, verified solutions, and graded submissions for enrolled company employees.</li>
         </ul>
       </div>
 
@@ -762,7 +786,7 @@
         <div class="entry-head">
           <span class="who">
             <img class="org-icon" src="assets/logos/iitgoa.png" alt="IIT Goa logo">
-            <span class="title">HPC Research Intern <span class="org">— National Supercomputing Mission (NSM), IIT Goa</span></span>
+            <span class="title">HPC Research Intern <span class="org">· National Supercomputing Mission (NSM), IIT Goa</span></span>
           </span>
           <span class="when">Jun 2022 – Jul 2022</span>
         </div>
@@ -776,7 +800,7 @@
         <div class="entry-head">
           <span class="who">
             <img class="org-icon" src="assets/logos/iitgoa.png" alt="IIT Goa logo">
-            <span class="title">Education <span class="org">— B.Tech, Computer Science &amp; Engineering, IIT Goa</span></span>
+            <span class="title">Education <span class="org">· B.Tech, Computer Science &amp; Engineering, IIT Goa</span></span>
           </span>
           <span class="when">2020 – 2024</span>
         </div>
@@ -826,8 +850,8 @@
   <section id="more">
     <h2 class="h">Achievements</h2>
     <ul class="plain">
-      <li><strong>JEE Advanced 2020: All India Rank 3,858</strong> — 150,838 candidates sat both papers, after qualifying through JEE Main. <span class="when">2020</span></li>
-      <li><strong>JEE Main 2020: All India Rank 9,008</strong> (99.2 percentile) — about 1.02 million candidates took the exam. <span class="when">2020</span></li>
+      <li><strong>JEE Advanced 2020: All India Rank 3,858</strong>. Among 150,838 candidates who sat both papers after qualifying through JEE Main. <span class="when">2020</span></li>
+      <li><strong>JEE Main 2020: All India Rank 9,008</strong> (99.2 percentile). About 1.02 million candidates took the exam. <span class="when">2020</span></li>
       <li><strong>1st Place</strong>, IIT Goa Coding Contest (Game of Codes); <strong>Runner-up (3rd Place)</strong>, IIT Goa IIC Virtual Lab Hackathon. <span class="when">2023, 2021</span><br><a class="proof" href="assets/certs/vlab-hackathon.jpg" target="_blank" rel="noopener">Hackathon certificate →</a></li>
     </ul>
   </section>
@@ -835,198 +859,200 @@
   <section id="volunteering">
     <h2 class="h">Volunteering &amp; Positions</h2>
     <ul class="plain">
-      <li><strong>Volunteer, AI for Aerial Computer Vision in Drone Technology bootcamp</strong> — MeitY bootcamp on drone technology. <span class="when">Jan 2024</span><br><a class="proof" href="assets/certs/drone-bootcamp.jpg" target="_blank" rel="noopener">Certificate →</a></li>
-      <li><strong>Club Head &amp; Quadcopter Project Lead, Electronics &amp; Robotics Club, IIT Goa</strong> — built line-follower robots, RC planes, and sub-100g swarm drones. <span class="when">2022 – 2023</span><br><a class="proof" href="assets/certs/robotics-club-head.jpg" target="_blank" rel="noopener">Certificate →</a>
+      <li><strong>Volunteer, AI for Aerial Computer Vision in Drone Technology bootcamp</strong>. MeitY bootcamp on drone technology. <span class="when">Jan 2024</span><br><a class="proof" href="assets/certs/drone-bootcamp.jpg" target="_blank" rel="noopener">Certificate →</a></li>
+      <li><strong>Club Head &amp; Quadcopter Project Lead, Electronics &amp; Robotics Club, IIT Goa</strong>. Built line-follower robots, RC planes, and sub-100g swarm drones. <span class="when">2022 – 2023</span><br><a class="proof" href="assets/certs/robotics-club-head.jpg" target="_blank" rel="noopener">Certificate →</a>
         <ul class="subroles">
-          <li><strong>Judge &amp; Team Member, “Maze Amaze”</strong> — set up the arena base for IIT Goa’s first intercollege line maze solver competition at the Cepheus tech fest, and judged every team’s robot. <span class="when">Nov 2022 – Feb 2023</span></li>
-          <li><strong>Judge &amp; Team Member, “Arduino’s Trial”</strong> — helped build and debug the competition robot and judged the interschool Arduino competition at Cepheus. <span class="when">Feb 2023</span></li>
+          <li><strong>Judge &amp; Team Member, “Maze Amaze”</strong>. Set up the arena base for IIT Goa’s first intercollege line maze solver competition at the Cepheus tech fest, and judged every team’s robot. <span class="when">Nov 2022 – Feb 2023</span></li>
+          <li><strong>Judge &amp; Team Member, “Arduino’s Trial”</strong>. Helped build and debug the competition robot and judged the interschool Arduino competition at Cepheus. <span class="when">Feb 2023</span></li>
         </ul>
       </li>
-      <li><strong>Teaching Assistant, Discrete Event Simulation industrial training</strong> — wrote and checked assignments for company employees in a two-week SimPy course taught by Prof. Neha Karanjkar. <span class="when">Sep 2022</span></li>
-      <li><strong>Volunteer, ACM Goa Chapter</strong> — edited and published faculty and guest speaker talks on the chapter’s YouTube channel. <span class="when">From Feb 2022</span></li>
+      <li><strong>Teaching Assistant, Discrete Event Simulation industrial training</strong>. Wrote and checked assignments for company employees in a two-week SimPy course taught by Prof. Neha Karanjkar. <span class="when">Sep 2022</span></li>
+      <li><strong>Volunteer, ACM Goa Chapter</strong>. Edited and published faculty and guest speaker talks on the chapter’s YouTube channel. <span class="when">From Feb 2022</span></li>
       <li><strong>Core Member, Google Developer Student Club IIT Goa</strong> <span class="when">Sep 2021 – Sep 2022</span>
         <ul class="subroles">
-          <li><strong>Head, Flutter Festival</strong> — workshop sessions on Dart, Flutter UI, basic apps and Firebase, with 50 to 100 live participants. <span class="when">Feb – Mar 2022</span></li>
-          <li><strong>HackTheGames Co-Head, Cepheus</strong> — co-ran a workshop on automating video games with OpenCV template matching, attended live by 200+ people. <span class="when">Dec 2021 – Feb 2022</span></li>
+          <li><strong>Head, Flutter Festival</strong>. Workshop sessions on Dart, Flutter UI, basic apps and Firebase, with 50 to 100 live participants. <span class="when">Feb – Mar 2022</span></li>
+          <li><strong>HackTheGames Co-Head, Cepheus</strong>. Co-ran a workshop on automating video games with OpenCV template matching, attended live by 200+ people. <span class="when">Dec 2021 – Feb 2022</span></li>
         </ul>
       </li>
       <li><strong>Core Member, InfoSec IIT Goa</strong> <span class="when">Jul 2021 – Aug 2022</span>
         <ul class="subroles">
-          <li><strong>Reverse Engineering Head, Squid CTF</strong> — set the reverse engineering problems for the capture the flag contest at Cepheus 2022. <span class="when">Dec 2021 – Feb 2022</span></li>
+          <li><strong>Reverse Engineering Head, Squid CTF</strong>. Set the reverse engineering problems for the capture the flag contest at Cepheus 2022. <span class="when">Dec 2021 – Feb 2022</span></li>
         </ul>
       </li>
-      <li><strong>Translator &amp; Content Team Member, Gurukul Varta</strong> — translated articles into Konkani and Hindi for IIT Goa's semi-annual magazine. <span class="when">2021 – 2022</span><br><a class="proof" href="assets/certs/gurukul-varta.jpg" target="_blank" rel="noopener">Certificate →</a></li>
-      <li><strong>Student Representative</strong> — represented the Batch of 2020 to the IIT Goa Undergraduate Committee. <span class="when">2020 – 2024</span></li>
+      <li><strong>Translator &amp; Content Team Member, Gurukul Varta</strong>. Translated articles into Konkani and Hindi for IIT Goa's semi-annual magazine. <span class="when">2021 – 2022</span><br><a class="proof" href="assets/certs/gurukul-varta.jpg" target="_blank" rel="noopener">Certificate →</a></li>
+      <li><strong>Student Representative</strong>. Represented the Batch of 2020 to the IIT Goa Undergraduate Committee. <span class="when">2020 – 2024</span></li>
     </ul>
   </section>
 
   <section id="projects">
     <h2 class="h">Projects</h2>
+    <p class="section-lead">
+      Software I wrote, and things I designed, soldered, 3D printed and flew or drove myself. Most of the hardware
+      know-how came from YouTube and online forums, and I shared videos of my own builds back on my
+      <a href="https://www.youtube.com/@anishnatekar7283" target="_blank">YouTube channel</a>.
+      More code and documentation is on my <a href="https://github.com/anish-natekar" target="_blank">GitHub</a>.
+    </p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="software" aria-pressed="false">Software</button>
+      <button type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+    </div>
     <div class="grid-2">
 
-      <div class="card">
+      <div class="card wide-card" data-tags="software" id="dictate-screens">
+        <div class="ptags"><span class="ptag ptag-software">Software</span></div>
         <h3>gguf-dictate</h3>
         <div class="meta">Open source · Python · Qt · local speech-to-text</div>
         <p>Fully local push-to-talk dictation that types into any window using speech-to-text GGUF models, with a meeting recorder and a screenshot annotation tool with voice notes. Tested on Linux.</p>
         <a class="out" href="https://github.com/anish-natekar/gguf-dictate" target="_blank" rel="noopener">View on GitHub →</a>
-        &nbsp;·&nbsp;
-        <a class="out" href="#dictate-screens">Screenshots ↓</a>
+        <p class="shot-note">Screens below are rendered from the app with demo data.</p>
+      <div class="slider" role="region" aria-roledescription="carousel" aria-label="gguf-dictate screens">
+        <div class="hw-track shot-track wide-track" tabindex="0">
+          <figure class="shot wide">
+            <img src="assets/dictate/dictation.png" alt="gguf-dictate screenshot: Hold, talk, release" width="1800" height="872" loading="lazy">
+            <figcaption>Hold, talk, release</figcaption>
+          </figure>
+          <figure class="shot wide">
+            <img src="assets/dictate/snip.png" alt="gguf-dictate screenshot: Snip, draw and add voice notes" width="2200" height="1280" loading="lazy">
+            <figcaption>Snip, draw and add voice notes</figcaption>
+          </figure>
+          <figure class="shot wide">
+            <img src="assets/dictate/meetings.png" alt="gguf-dictate screenshot: Meetings library" width="2080" height="1320" loading="lazy">
+            <figcaption>Meetings library</figcaption>
+          </figure>
+          <figure class="shot wide">
+            <img src="assets/dictate/meeting-pill.png" alt="gguf-dictate screenshot: Meeting recorder pill" width="1160" height="220" loading="lazy">
+            <figcaption>Meeting recorder pill</figcaption>
+          </figure>
+          <figure class="shot wide">
+            <img src="assets/dictate/settings.png" alt="gguf-dictate screenshot: Settings" width="1434" height="616" loading="lazy">
+            <figcaption>Settings</figcaption>
+          </figure>
+        </div>
+        <div class="hw-nav">
+          <button type="button" class="hw-btn hw-prev" aria-label="Previous screens">&#8249;</button>
+          <div class="hw-dots"></div>
+          <button type="button" class="hw-btn hw-next" aria-label="Next screens">&#8250;</button>
+        </div>
+      </div>
       </div>
 
-      <div class="card">
+      <div class="card wide-card" data-tags="software">
+        <div class="ptags"><span class="ptag ptag-software">Software</span></div>
         <h3>Gallery Search</h3>
         <div class="meta">On-device AI · Flutter · iOS/Android</div>
-        <p>Fully offline AI-powered photo gallery app — text, image, and face search with semantic and face-similarity clustering, backed by custom on-device embedding and vector indexing.</p>
+        <p>Fully offline AI-powered photo gallery app: text, image, and face search with semantic and face-similarity clustering, backed by custom on-device embedding and vector indexing.</p>
         <a class="out" href="https://github.com/anish-natekar/gallery_search_privacy" target="_blank">View on GitHub →</a>
+      <div class="slider" role="region" aria-roledescription="carousel" aria-label="Gallery Search screens">
+        <div class="hw-track shot-track" tabindex="0">
+          <figure class="shot">
+            <img src="assets/gallerysearch/gs1.jpg" alt="Gallery Search app screen: One-time photo indexing" width="540" height="1200" loading="lazy">
+            <figcaption>One-time photo indexing</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/gallerysearch/gs2.jpg" alt="Gallery Search app screen: 15,000+ photos indexed" width="540" height="1200" loading="lazy">
+            <figcaption>15,000+ photos indexed</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/gallerysearch/gs3.jpg" alt="Gallery Search app screen: 12 interface languages" width="540" height="1200" loading="lazy">
+            <figcaption>12 interface languages</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/gallerysearch/gs4.jpg" alt="Gallery Search app screen: Text search: “dog at the park”" width="540" height="1200" loading="lazy">
+            <figcaption>Text search: “dog at the park”</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/gallerysearch/gs5.jpg" alt="Gallery Search app screen: Text search: “mountain view”" width="540" height="1200" loading="lazy">
+            <figcaption>Text search: “mountain view”</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/gallerysearch/gs6.jpg" alt="Gallery Search app screen: Image search to find a person" width="540" height="1200" loading="lazy">
+            <figcaption>Image search to find a person</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/gallerysearch/gs7.jpg" alt="Gallery Search app screen: Browse by similarity clusters" width="540" height="1200" loading="lazy">
+            <figcaption>Browse by similarity clusters</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/gallerysearch/gs8.jpg" alt="Gallery Search app screen: Your own collections and bin" width="540" height="1200" loading="lazy">
+            <figcaption>Your own collections and bin</figcaption>
+          </figure>
+        </div>
+        <div class="hw-nav">
+          <button type="button" class="hw-btn hw-prev" aria-label="Previous screens">&#8249;</button>
+          <div class="hw-dots"></div>
+          <button type="button" class="hw-btn hw-next" aria-label="Next screens">&#8250;</button>
+        </div>
+      </div>
       </div>
 
-      <div class="card">
+      <div class="card wide-card" data-tags="software">
+        <div class="nw-live">
+          <label for="nw-box">Try it here: type, then tap a suggestion</label>
+          <textarea id="nw-box" rows="3" disabled autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">I am feeling h</textarea>
+          <div class="nw-words">
+            <button type="button" disabled>…</button><button type="button" disabled>…</button><button type="button" disabled>…</button>
+          </div>
+          <div class="nw-foot"><span class="nw-status" role="status">The model loads when you reach this card.</span><button type="button" class="nw-clear" disabled>✕ Clear</button></div>
+        </div>
+        <div class="ptags"><span class="ptag ptag-software">Software</span></div>
         <h3>Keyboard Next-Word Prediction Model</h3>
         <div class="meta">On-device AI · 5 MB transformer · INT8</div>
-        <p>A small transformer (2 layers, 96 dimensions, 10K-word vocabulary) for next-word prediction and prefix autocomplete on mobile keyboards, quantized and exported to TorchScript.</p>
-        <a class="out" href="autocomplete/">Try it in your browser →</a><br>
+        <p>A small transformer (2 layers, 96 dimensions, 10K-word vocabulary) for next-word prediction and prefix autocomplete on mobile keyboards, quantized and exported to TorchScript. Pretrained for 66 hours on a laptop RTX 3050 GPU with 6 GB VRAM. It learned from simple children's stories, so story-like sentences work best.</p>
+        <a class="out" href="https://huggingface.co/spaces/anishsan/tiny-nextword-demo" target="_blank" rel="noopener">Open the full demo →</a>
+        &nbsp;·&nbsp;
         <a class="out" href="https://huggingface.co/anishsan/tiny-nextword-autocomplete" target="_blank" rel="noopener">Model on Hugging Face →</a>
       </div>
 
-      <div class="card">
-        <h3>PicoW Copter</h3>
-        <div class="meta">66★ on GitHub · Featured in <a href="https://www.tomshardware.com/news/raspberry-pi-pico-w-copter" target="_blank" rel="noopener">Tom's Hardware</a></div>
-        <p>Open-source, sub-100g WiFi-controlled quadcopter — full-stack build with custom PCB, firmware, and a Flutter control app, flown over UDP on a Raspberry Pi Pico W.</p>
-        <a class="out" href="https://github.com/anish-natekar/PicoW_Copter" target="_blank">View on GitHub →</a>
-        &nbsp;·&nbsp;
-        <a class="out" href="https://picow-copter-docs.readthedocs.io/en/latest/" target="_blank">Docs →</a>
-      </div>
-
-      <div class="card">
-        <h3>MetaOS</h3>
-        <div class="meta">Open-source agent framework</div>
-        <p>An open-source agent inspired by natural-language and operating-system concepts — exploring how classic OS abstractions map onto agentic LLM systems.</p>
-        <a class="out" href="https://github.com/anish-natekar/MetaOS" target="_blank">View on GitHub →</a>
-        &nbsp;·&nbsp;
-        <a class="out" href="https://anish-natekar.github.io/MetaOS/" target="_blank">Site →</a>
-      </div>
-
-      <div class="card">
-        <h3>RC Plane, Scratch-Built in India</h3>
-        <div class="meta">Build log / blog</div>
-        <p>A documented build of an affordable, scratch-built radio-controlled plane in India — design decisions, materials, and flight testing.</p>
-        <a class="out" href="https://anish-natekar.github.io/RC_Plane_Scratch_Build_In_India/" target="_blank">Read the build log →</a>
-      </div>
-
-    </div>
-    <h3 class="sub" id="dictate-screens">gguf-dictate screens</h3>
-    <p class="section-lead">Rendered from the app with demo data.</p>
-    <div class="slider" role="region" aria-roledescription="carousel" aria-label="gguf-dictate screens">
-      <div class="hw-track shot-track wide-track" tabindex="0">
-        <figure class="shot wide">
-          <img src="assets/dictate/dictation.png" alt="gguf-dictate screenshot: Hold, talk, release" width="1800" height="872" loading="lazy">
-          <figcaption>Hold, talk, release</figcaption>
-        </figure>
-        <figure class="shot wide">
-          <img src="assets/dictate/snip.png" alt="gguf-dictate screenshot: Snip, draw and add voice notes" width="2200" height="1280" loading="lazy">
-          <figcaption>Snip, draw and add voice notes</figcaption>
-        </figure>
-        <figure class="shot wide">
-          <img src="assets/dictate/meetings.png" alt="gguf-dictate screenshot: Meetings library" width="2080" height="1320" loading="lazy">
-          <figcaption>Meetings library</figcaption>
-        </figure>
-        <figure class="shot wide">
-          <img src="assets/dictate/meeting-pill.png" alt="gguf-dictate screenshot: Meeting recorder pill" width="1160" height="220" loading="lazy">
-          <figcaption>Meeting recorder pill</figcaption>
-        </figure>
-        <figure class="shot wide">
-          <img src="assets/dictate/settings.png" alt="gguf-dictate screenshot: Settings" width="1434" height="616" loading="lazy">
-          <figcaption>Settings</figcaption>
-        </figure>
-      </div>
-      <div class="hw-nav">
-        <button type="button" class="hw-btn hw-prev" aria-label="Previous screens">&#8249;</button>
-        <div class="hw-dots"></div>
-        <button type="button" class="hw-btn hw-next" aria-label="Next screens">&#8250;</button>
-      </div>
-    </div>
-    <h3 class="sub">Gallery Search screens</h3>
-    <div class="slider" role="region" aria-roledescription="carousel" aria-label="Gallery Search screens">
-      <div class="hw-track shot-track" tabindex="0">
-        <figure class="shot">
-          <img src="assets/gallerysearch/gs1.jpg" alt="Gallery Search app screen: One-time photo indexing" width="540" height="1200" loading="lazy">
-          <figcaption>One-time photo indexing</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/gallerysearch/gs2.jpg" alt="Gallery Search app screen: 15,000+ photos indexed" width="540" height="1200" loading="lazy">
-          <figcaption>15,000+ photos indexed</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/gallerysearch/gs3.jpg" alt="Gallery Search app screen: 12 interface languages" width="540" height="1200" loading="lazy">
-          <figcaption>12 interface languages</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/gallerysearch/gs4.jpg" alt="Gallery Search app screen: Text search: “dog at the park”" width="540" height="1200" loading="lazy">
-          <figcaption>Text search: “dog at the park”</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/gallerysearch/gs5.jpg" alt="Gallery Search app screen: Text search: “mountain view”" width="540" height="1200" loading="lazy">
-          <figcaption>Text search: “mountain view”</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/gallerysearch/gs6.jpg" alt="Gallery Search app screen: Image search to find a person" width="540" height="1200" loading="lazy">
-          <figcaption>Image search to find a person</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/gallerysearch/gs7.jpg" alt="Gallery Search app screen: Browse by similarity clusters" width="540" height="1200" loading="lazy">
-          <figcaption>Browse by similarity clusters</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/gallerysearch/gs8.jpg" alt="Gallery Search app screen: Your own collections and bin" width="540" height="1200" loading="lazy">
-          <figcaption>Your own collections and bin</figcaption>
-        </figure>
-      </div>
-      <div class="hw-nav">
-        <button type="button" class="hw-btn hw-prev" aria-label="Previous screens">&#8249;</button>
-        <div class="hw-dots"></div>
-        <button type="button" class="hw-btn hw-next" aria-label="Next screens">&#8250;</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="hardware">
-    <h2 class="h">Hardware builds</h2>
-    <p class="section-lead">
-      Things I designed, soldered, 3D printed and flew or drove myself. Most of what I know here came from
-      YouTube and online forums, and I shared videos of my own builds back on my
-      <a href="https://www.youtube.com/@anishnatekar7283" target="_blank">YouTube channel</a>.
-      More code and documentation is on my <a href="https://github.com/anish-natekar" target="_blank">GitHub</a>.
-    </p>
-    <div class="projects" role="region" aria-roledescription="carousel" aria-label="Hardware projects">
-    <div class="hw-track" tabindex="0">
-
-      <div class="card">
+      <div class="card wide-card" data-tags="hardware">
+        <div class="media-row">
+        <video class="card-video" controls muted playsinline preload="none" poster="assets/hw/sim-wheel/demo-poster.jpg" aria-label="Sim racing wheel build and test video, no sound">
+          <source src="assets/hw/sim-wheel/demo.mp4" type="video/mp4">
+        </video>
         <div class="carousel">
           <div class="car-track">
-            <a href="assets/hw/picow/1.jpg" target="_blank"><img src="assets/hw/picow/1.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 1 of 6" width="1200" height="800" loading="lazy"></a>
-            <a href="assets/hw/picow/2.jpg" target="_blank"><img src="assets/hw/picow/2.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 2 of 6" width="1200" height="800" loading="lazy"></a>
-            <a href="assets/hw/picow/3.jpg" target="_blank"><img src="assets/hw/picow/3.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 3 of 6" width="1200" height="800" loading="lazy"></a>
-            <a href="assets/hw/picow/4.jpg" target="_blank"><img src="assets/hw/picow/4.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 4 of 6" width="1200" height="800" loading="lazy"></a>
-            <a href="assets/hw/picow/5.jpg" target="_blank"><img src="assets/hw/picow/5.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 5 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/sim-wheel/1.jpg" target="_blank"><img src="assets/hw/sim-wheel/1.jpg" alt="3D printed sim racing wheel and motor bench test, photo 1 of 4" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/sim-wheel/2.jpg" target="_blank"><img src="assets/hw/sim-wheel/2.jpg" alt="3D printed sim racing wheel and motor bench test, photo 2 of 4" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/sim-wheel/3.jpg" target="_blank"><img src="assets/hw/sim-wheel/3.jpg" alt="3D printed sim racing wheel and motor bench test, photo 3 of 4" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/sim-wheel/4.jpg" target="_blank"><img src="assets/hw/sim-wheel/4.jpg" alt="3D printed sim racing wheel and motor bench test, photo 4 of 4" width="1200" height="800" loading="lazy"></a>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+          <span class="car-count" aria-live="polite">1 / 4</span>
+        </div>
+        </div>
+        <div class="card-body">
+        <div class="ptags"><span class="ptag ptag-hardware">Hardware</span></div>
+        <h3>Force-feedback sim racing wheel</h3>
+        <div class="meta">3D printed · FOC motor control · under $100</div>
+        <p>A 3D-printed sim racing wheel with force feedback, using field-oriented control to drive the motor.</p>
+        </div>
+      </div>
+
+      <div class="card" data-tags="hardware software">
+        <div class="carousel">
+          <div class="car-track">
+            <a href="assets/hw/picow/5.jpg" target="_blank"><img src="assets/hw/picow/5.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 1 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/picow/1.jpg" target="_blank"><img src="assets/hw/picow/1.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 2 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/picow/2.jpg" target="_blank"><img src="assets/hw/picow/2.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 3 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/picow/3.jpg" target="_blank"><img src="assets/hw/picow/3.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 4 of 6" width="1200" height="800" loading="lazy"></a>
+            <a href="assets/hw/picow/4.jpg" target="_blank"><img src="assets/hw/picow/4.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 5 of 6" width="1200" height="800" loading="lazy"></a>
             <a href="assets/hw/picow/6.jpg" target="_blank"><img src="assets/hw/picow/6.jpg" alt="PicoW Copter from parts to a fleet of mini drones, photo 6 of 6" width="1200" height="800" loading="lazy"></a>
           </div>
           <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
           <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
           <span class="car-count" aria-live="polite">1 / 6</span>
         </div>
-        <div class="card-body">
+        <div class="ptags"><span class="ptag ptag-hardware">Hardware</span><span class="ptag ptag-software">Software</span></div>
         <h3>PicoW Copter</h3>
-        <div class="meta">Sub-100 g quadcopter · custom PCB · Wi-Fi control</div>
-        <p>Compact PCB with hand-soldered surface-mount parts, flown from a phone app over Wi-Fi. Early flights oscillated and crashed, so I tuned PID gains on a soft mattress until it was stable. Open source and featured in Tom's Hardware.</p>
-          <div class="card-links">
-        <a class="out" href="https://github.com/anish-natekar/PicoW_Copter" target="_blank">GitHub →</a>
+        <div class="meta">66★ on GitHub · Featured in <a href="https://www.tomshardware.com/news/raspberry-pi-pico-w-copter" target="_blank" rel="noopener">Tom's Hardware</a></div>
+        <p>Open-source, sub-100 g Wi-Fi quadcopter: custom PCB with hand-soldered surface-mount parts, firmware and a Flutter control app, flown over UDP on a Raspberry Pi Pico W. Early flights oscillated and crashed, so I tuned PID gains on a soft mattress until it was stable.</p>
+        <a class="out" href="https://github.com/anish-natekar/PicoW_Copter" target="_blank">View on GitHub →</a>
         &nbsp;·&nbsp;
         <a class="out" href="https://picow-copter-docs.readthedocs.io/en/latest/" target="_blank">Docs →</a>
-          </div>
-        </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-tags="hardware">
         <div class="carousel">
           <div class="car-track">
             <a href="assets/hw/rc-plane/1.jpg" target="_blank"><img src="assets/hw/rc-plane/1.jpg" alt="Scratch-built RC plane from four angles, photo 1 of 4" width="1200" height="800" loading="lazy"></a>
@@ -1038,19 +1064,16 @@
           <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
           <span class="car-count" aria-live="polite">1 / 4</span>
         </div>
-        <div class="card-body">
-        <h3>Scratch-built RC plane</h3>
-        <div class="meta">Built on a low budget</div>
-        <p>A radio-controlled plane built from scratch, with the build and flight-test journey documented.</p>
-          <div class="card-links">
-        <a class="out" href="https://anish-natekar.github.io/RC_Plane_Scratch_Build_In_India/" target="_blank">Build log →</a>
+        <div class="ptags"><span class="ptag ptag-hardware">Hardware</span></div>
+        <h3>RC Plane, Scratch-Built in India</h3>
+        <div class="meta">Built from scratch for under $100</div>
+        <p>A documented build of an affordable, scratch-built radio-controlled plane in India, covering design decisions, materials, and flight testing.</p>
+        <a class="out" href="https://anish-natekar.github.io/RC_Plane_Scratch_Build_In_India/" target="_blank">Read the build log →</a>
         &nbsp;·&nbsp;
         <a class="out" href="https://www.youtube.com/watch?v=aeT8AKTrWI0" target="_blank">Flight tests →</a>
-          </div>
-        </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-tags="hardware">
         <div class="carousel">
           <div class="car-track">
             <a href="assets/hw/arduino-quad/1.jpg" target="_blank"><img src="assets/hw/arduino-quad/1.jpg" alt="DIY Arduino quadcopter and its wiring, photo 1 of 5" width="1200" height="800" loading="lazy"></a>
@@ -1064,6 +1087,7 @@
           <span class="car-count" aria-live="polite">1 / 5</span>
         </div>
         <div class="card-body">
+        <div class="ptags"><span class="ptag ptag-hardware">Hardware</span></div>
         <h3>DIY Arduino quadcopter</h3>
         <div class="meta">Arduino Uno · NodeMCU receiver · ESP32 FPV camera</div>
         <p>A quadcopter on an Arduino Uno flight controller, made Wi-Fi controllable from a phone with an ESP8266 receiver, plus an ESP32-CAM FPV camera that streams video over its own hotspot.</p>
@@ -1075,7 +1099,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-tags="hardware">
         <div class="carousel">
           <div class="car-track">
             <a href="assets/hw/drone-center/1.jpg" target="_blank"><img src="assets/hw/drone-center/1.jpg" alt="Quadcopters at the IIT Goa Center for Drone Applications, photo 1 of 3" width="1200" height="800" loading="lazy"></a>
@@ -1087,6 +1111,7 @@
           <span class="car-count" aria-live="polite">1 / 3</span>
         </div>
         <div class="card-body">
+        <div class="ptags"><span class="ptag ptag-hardware">Hardware</span></div>
         <h3>Survey drones</h3>
         <div class="meta">Pixhawk · Raspberry Pi · Jetson Nano · IIT Goa Center for Drone Applications</div>
         <p>Built about ten drones for the lab, including autonomous survey platforms with onboard Raspberry Pi and Jetson Nano computers, flown on GPS waypoint missions.</p>
@@ -1096,26 +1121,12 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="carousel">
-          <div class="car-track">
-            <a href="assets/hw/sim-wheel/1.jpg" target="_blank"><img src="assets/hw/sim-wheel/1.jpg" alt="3D printed sim racing wheel and motor bench test, photo 1 of 4" width="1200" height="800" loading="lazy"></a>
-            <a href="assets/hw/sim-wheel/2.jpg" target="_blank"><img src="assets/hw/sim-wheel/2.jpg" alt="3D printed sim racing wheel and motor bench test, photo 2 of 4" width="1200" height="800" loading="lazy"></a>
-            <a href="assets/hw/sim-wheel/3.jpg" target="_blank"><img src="assets/hw/sim-wheel/3.jpg" alt="3D printed sim racing wheel and motor bench test, photo 3 of 4" width="1200" height="800" loading="lazy"></a>
-            <a href="assets/hw/sim-wheel/4.jpg" target="_blank"><img src="assets/hw/sim-wheel/4.jpg" alt="3D printed sim racing wheel and motor bench test, photo 4 of 4" width="1200" height="800" loading="lazy"></a>
-          </div>
-          <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
-          <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
-          <span class="car-count" aria-live="polite">1 / 4</span>
-        </div>
-        <div class="card-body">
-        <h3>Force-feedback sim racing wheel</h3>
-        <div class="meta">3D printed · FOC motor control · under $100</div>
-        <p>A 3D-printed sim racing wheel with force feedback, using field-oriented control to drive the motor.</p>
-        </div>
-      </div>
+    </div>
 
-      <div class="card">
+    <div class="slider more-builds" role="region" aria-roledescription="carousel" aria-label="More hardware builds">
+      <div class="hw-track" tabindex="0">
+
+      <div class="card" data-tags="hardware">
         <div class="carousel">
           <div class="car-track">
             <a href="assets/hw/maglev/1.jpg" target="_blank"><img src="assets/hw/maglev/1.jpg" alt="Magnetic levitation, photo 1 of 5" width="1200" height="800" loading="lazy"></a>
@@ -1129,13 +1140,14 @@
           <span class="car-count" aria-live="polite">1 / 5</span>
         </div>
         <div class="card-body">
+        <div class="ptags"><span class="ptag ptag-hardware">Hardware</span></div>
         <h3>Magnetic levitation</h3>
         <div class="meta">Coils · sensing electronics · soldering</div>
         <p>From loose kit parts to a soldered board that floats a small figurine.</p>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-tags="hardware">
         <div class="carousel">
           <div class="car-track">
             <a href="assets/hw/3d-prints/1.jpg" target="_blank"><img src="assets/hw/3d-prints/1.jpg" alt="3D prints, photo 1 of 3" width="1200" height="800" loading="lazy"></a>
@@ -1147,13 +1159,14 @@
           <span class="car-count" aria-live="polite">1 / 3</span>
         </div>
         <div class="card-body">
+        <div class="ptags"><span class="ptag ptag-hardware">Hardware</span></div>
         <h3>3D prints</h3>
         <div class="meta">Guitar picks · spinning top · ocarinas</div>
         <p>Small things I printed: custom guitar picks, a heart-shaped spinning top and ocarinas.</p>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-tags="hardware">
         <div class="carousel">
           <div class="car-track">
             <a href="assets/hw/maze-solver/1.jpg" target="_blank"><img src="assets/hw/maze-solver/1.jpg" alt="Maze solver robot and maze, photo 1 of 2" width="1200" height="800" loading="lazy"></a>
@@ -1164,31 +1177,33 @@
           <span class="car-count" aria-live="polite">1 / 2</span>
         </div>
         <div class="card-body">
+        <div class="ptags"><span class="ptag ptag-hardware">Hardware</span></div>
         <h3>Maze solver robot</h3>
         <div class="meta">Wheeled robot · walled maze</div>
         <p>A wheeled robot for solving a maze, shown here with the maze.</p>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-tags="hardware">
         <div class="carousel">
           <div class="car-track">
             <a href="assets/hw/robots/1.jpg" target="_blank"><img src="assets/hw/robots/1.jpg" alt="Buzz wire game, photo 1 of 1" width="1200" height="800" loading="lazy"></a>
           </div>
         </div>
         <div class="card-body">
+        <div class="ptags"><span class="ptag ptag-hardware">Hardware</span></div>
         <h3>Buzz wire game</h3>
         <div class="meta">Electronics skill game</div>
         <p>A buzz-wire skill game: guide the loop along the bent wire without touching it.</p>
         </div>
       </div>
 
-    </div>
-    <div class="hw-nav">
-      <button type="button" class="hw-btn hw-prev" aria-label="Previous projects">&#8249;</button>
-      <div class="hw-dots"></div>
-      <button type="button" class="hw-btn hw-next" aria-label="Next projects">&#8250;</button>
-    </div>
+      </div>
+      <div class="hw-nav">
+        <button type="button" class="hw-btn hw-prev" aria-label="Previous builds">&#8249;</button>
+        <div class="hw-dots"></div>
+        <button type="button" class="hw-btn hw-next" aria-label="Next builds">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -1324,13 +1339,13 @@
 
         <a class="video-card" href="https://www.youtube.com/watch?v=MVHYnvOxsqk" target="_blank">
         <img src="https://img.youtube.com/vi/MVHYnvOxsqk/hqdefault.jpg" alt="GPS autonomous waypoint survey mission, Pixhawk and Raspberry Pi drone" loading="lazy">
-        <div class="vt">GPS autonomous waypoint survey — Pixhawk + Raspberry Pi drone</div>
+        <div class="vt">GPS autonomous waypoint survey: Pixhawk + Raspberry Pi drone</div>
         <div class="views">85 views</div>
       </a>
 
         <a class="video-card" href="https://www.youtube.com/watch?v=FqtTfzLlnOE" target="_blank">
         <img src="https://img.youtube.com/vi/FqtTfzLlnOE/hqdefault.jpg" alt="SITL, Gazebo, ROS1, PX4 short version" loading="lazy">
-        <div class="vt">SITL simulation — Gazebo, ROS1, PX4</div>
+        <div class="vt">SITL simulation: Gazebo, ROS1, PX4</div>
         <div class="views">33 views</div>
       </a>
 
@@ -1473,6 +1488,18 @@
 </footer>
 
 <script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = b.dataset.filter;
+    document.querySelectorAll('.filters button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+    document.querySelectorAll('#projects .card[data-tags]').forEach(function (c) {
+      c.hidden = f !== 'all' && c.dataset.tags.split(' ').indexOf(f) < 0;
+    });
+    var more = document.querySelector('.more-builds');
+    more.hidden = !more.querySelector('.card:not([hidden])');
+    window.dispatchEvent(new Event('resize'));
+  });
+});
 document.querySelectorAll('.carousel').forEach(function (c) {
   var t = c.querySelector('.car-track'), n = t.children.length, count = c.querySelector('.car-count');
   if (n < 2) return;
@@ -1578,5 +1605,6 @@ document.querySelectorAll('.hw-track').forEach(function (t) {
   lb.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
 })();
 </script>
+<script type="module" src="assets/nextword/card.js"></script>
 </body>
 </html>
